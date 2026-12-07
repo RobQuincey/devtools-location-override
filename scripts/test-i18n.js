@@ -46,14 +46,17 @@ function makeContext(document, locale = {}, storage = {}, uiLanguage = 'en') {
 }
 
 function loadPanel(context) {
-    vm.runInContext(read('panel.js'), context);
-    return vm.runInContext('({ LocationOverridePanel, RouteSimulation })', context);
+    for (const match of read('panel.html').matchAll(/<script src="([^"]+)"><\/script>/g)) {
+        if (match[1] !== 'i18n.js') vm.runInContext(read(match[1]), context);
+    }
+    return vm.runInContext('({ LocationOverridePanel, RouteSimulation, parseGeoJSON })', context);
 }
 
 test('all message references exist in the default catalog', () => {
     const manifest = JSON.parse(read('manifest.json'));
     assert.equal(manifest.default_locale, 'en');
-    const sources = ['manifest.json', 'devtools.html', 'panel.html', 'devtools.js', 'panel.js'];
+    const sources = ['manifest.json', 'devtools.html', 'panel.html', 'devtools.js', 'panel.js',
+        'route-simulation.js', 'route-parsers.js'];
     const patterns = [
         /__MSG_([A-Za-z0-9_]+)__/g,
         /data-i18n(?:-rich|-placeholder|-title|-aria-label)?="([^"]+)"/g,
@@ -269,9 +272,9 @@ test('numeric GeoJSON timestamps display as strings and still determine playback
     context.console = { error() {} };
     let delay;
     context.setTimeout = (callback, milliseconds) => { delay = milliseconds; return 1; };
-    const { RouteSimulation } = loadPanel(context);
+    const { RouteSimulation, parseGeoJSON } = loadPanel(context);
     const route = Object.create(RouteSimulation.prototype);
-    route.routeData = route.parseGeoJSON(JSON.stringify({
+    route.routeData = parseGeoJSON(JSON.stringify({
         type: 'FeatureCollection',
         features: [1700000000000, 1700000005000].map(time => ({
             type: 'Feature',
@@ -300,6 +303,53 @@ test('numeric GeoJSON timestamps display as strings and still determine playback
     assert.equal(elements.currentTimeLine.textContent, 'Time: 2025-01-01T00:00:00Z');
     route.updateCurrentPoint({ lat: 50, lng: -2, timestamp: null }, 0);
     assert.equal(elements.currentTimeLine.textContent, 'Time: N/A');
+});
+
+test('route uploads use the parsers loaded by the panel for each supported format', async () => {
+    const document = { addEventListener() {} };
+    const context = makeContext(document);
+    const point = {
+        getAttribute: name => ({ lat: '50', lon: '-2' })[name],
+        querySelector: name => ({ ele: { textContent: '12' }, time: { textContent: '2025-01-01' } })[name]
+    };
+    context.DOMParser = class {
+        parseFromString(text, type) {
+            assert.equal(type, 'application/xml');
+            return {
+                querySelectorAll(selector) {
+                    if (text === 'kml' && selector === 'LineString coordinates') {
+                        return [{ textContent: '-2,50,12' }];
+                    }
+                    if (text === 'gpx' && selector === 'trkpt') return [point];
+                    return [];
+                }
+            };
+        }
+    };
+    const { RouteSimulation } = loadPanel(context);
+    const route = Object.create(RouteSimulation.prototype);
+    route.readFileAsText = async file => file.content;
+    route.displayFileInfo = async (name, count) => { route.info = { name, count }; };
+    route.showRouteStatus = text => { throw new Error(`Unexpected status: ${text}`); };
+
+    const geojson = JSON.stringify({
+        type: 'Feature',
+        properties: { time: '2025-01-01' },
+        geometry: { type: 'Point', coordinates: [-2, 50, 12] }
+    });
+    for (const [name, content, timestamp] of [
+        ['route.kml', 'kml', undefined],
+        ['route.geojson', geojson, '2025-01-01'],
+        ['route.json', geojson, '2025-01-01'],
+        ['route.gpx', 'gpx', '2025-01-01']
+    ]) {
+        await route.handleFileUpload({ name, content, size: content.length });
+        assert.deepEqual(route.info, { name, count: 1 });
+        assert.equal(route.routeData[0].lat, 50);
+        assert.equal(route.routeData[0].lng, -2);
+        assert.equal(route.routeData[0].altitude, 12);
+        assert.equal(route.routeData[0].timestamp, timestamp);
+    }
 });
 
 test('route upload localizes known errors and hides unknown browser diagnostics', async () => {
