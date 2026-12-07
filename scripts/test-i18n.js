@@ -8,9 +8,9 @@ const root = path.join(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const catalog = JSON.parse(read('_locales/en/messages.json'));
 const germanCatalog = JSON.parse(read('_locales/de/messages.json'));
-const localizedCatalogs = Object.fromEntries(['de', 'fr', 'es'].map(locale => [
+const localizedCatalogs = Object.fromEntries(['en', 'de', 'fr', 'es'].map(locale => [
     locale,
-    JSON.parse(read(`_locales/${locale}/messages.json`))
+    locale === 'en' ? catalog : JSON.parse(read(`_locales/${locale}/messages.json`))
 ]));
 
 function getMessage(locale, key, substitutions = []) {
@@ -23,11 +23,14 @@ function getMessage(locale, key, substitutions = []) {
     });
 }
 
-function makeContext(document, locale = {}, storage = {}) {
+function makeContext(document, locale = {}, storage = {}, uiLanguage = 'en') {
     const context = vm.createContext({
         document,
         chrome: {
-            i18n: { getMessage: (key, values) => getMessage(locale, key, values) },
+            i18n: {
+                getMessage: (key, values) => getMessage(locale, key, values),
+                getUILanguage: () => uiLanguage
+            },
             storage: { local: {
                 get: async () => ({ userPresets: storage.userPresets || [] }),
                 set: async value => Object.assign(storage, value)
@@ -130,7 +133,7 @@ test('document language follows the selected catalog', () => {
     assert.equal(document.documentElement.lang, 'fr-CA');
 });
 
-test('translation reminder is hidden for English and visible for translated catalogs', () => {
+test('translation reminder selects messages for supported and unsupported browser languages', () => {
     const makeDocument = () => {
         const link = {
             dataset: { i18n: 'translation_contributing_guide' },
@@ -155,16 +158,23 @@ test('translation reminder is hidden for English and visible for translated cata
         };
     };
 
-    const englishDocument = makeDocument();
-    vm.runInContext('localizeDocument()', makeContext(englishDocument, catalog));
-    assert.equal(englishDocument.notice.hidden, true);
-
-    for (const locale of ['fr', 'es', 'de']) {
+    for (const [locale, uiLanguage, noticeKey, linkKey] of [
+        ['en', 'en-US', 'translation_review_notice_english', 'translation_contributing_guide'],
+        ['fr', 'fr-CA', 'translation_review_notice', 'translation_contributing_guide'],
+        ['es', 'es-419', 'translation_review_notice', 'translation_contributing_guide'],
+        ['de', 'de-DE', 'translation_review_notice', 'translation_contributing_guide'],
+        ['en', 'ja-JP', 'translation_unavailable_notice', 'translation_contribute_link']
+    ]) {
         const document = makeDocument();
-        vm.runInContext('localizeDocument()', makeContext(document, localizedCatalogs[locale]));
-        assert.equal(document.notice.hidden, false, locale);
-        assert.ok(document.notice.children.includes(document.link), locale);
-        assert.equal(document.link.textContent, getMessage(localizedCatalogs[locale], 'translation_contributing_guide'));
+        vm.runInContext('localizeDocument()', makeContext(document, localizedCatalogs[locale], {}, uiLanguage));
+        assert.equal(document.notice.hidden, false, uiLanguage);
+        assert.equal(document.notice.dataset.i18nRich, noticeKey, uiLanguage);
+        assert.ok(document.notice.children.includes(document.link), uiLanguage);
+        assert.equal(document.link.textContent, getMessage(localizedCatalogs[locale], linkKey), uiLanguage);
+        const renderedMessage = document.notice.children.map(child => child.textContent).join('');
+        const expectedMessage = getMessage(localizedCatalogs[locale], noticeKey, '__LINK__')
+            .replace('__LINK__', getMessage(localizedCatalogs[locale], linkKey));
+        assert.equal(renderedMessage, expectedMessage, uiLanguage);
     }
 });
 
