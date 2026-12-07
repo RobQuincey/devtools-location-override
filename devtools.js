@@ -1,6 +1,7 @@
 // DevTools entry point
+localizeDocument();
 chrome.devtools.panels.create(
-  "Location Override",
+  message("devtools_tab"),
   "icons/icon-monotone.svg",
   "panel.html",
   function(panel) {

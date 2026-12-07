@@ -1,0 +1,820 @@
+{
+  "locale_language": {
+    "message": "de",
+    "description": "BCP 47 language tag for this catalog, such as en or pt-BR. Do not translate as prose."
+  },
+  "extension_name": {
+    "message": "DevTools – Erweiterte Standortüberschreibung",
+    "description": "Extension name shown by the browser."
+  },
+  "extension_description": {
+    "message": "Standort für Webentwicklung und Tests überschreiben. Manuelle Koordinaten und Routen mit KML-, GPX- und GeoJSON-Dateien.",
+    "description": "Extension description shown by the browser."
+  },
+  "devtools_tab": {
+    "message": "Standortüberschreibung",
+    "description": "Title of the DevTools tab."
+  },
+  "devtools_page_title": {
+    "message": "DevTools-Standortüberschreibung",
+    "description": "Title of the DevTools extension page."
+  },
+  "clear_all": {
+    "message": "alle löschen",
+    "description": "Link to delete all saved presets."
+  },
+  "your_presets": {
+    "message": "Deine Voreinstellungen: $LINK$",
+    "description": "Label for saved presets. LINK is the clear-all link; keep it exactly once.",
+    "placeholders": {
+      "link": {
+        "content": "$1",
+        "example": "clear all"
+      }
+    }
+  },
+  "add_preset": {
+    "message": "+ Voreinstellung hinzufügen",
+    "description": "Button to add a saved location."
+  },
+  "preset_loaded": {
+    "message": "Voreinstellung „$NAME$“ geladen",
+    "description": "Status after loading a preset.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Home"
+      }
+    }
+  },
+  "preset_name_required": {
+    "message": "Bitte gib einen Namen für die Voreinstellung ein",
+    "description": "Validation error."
+  },
+  "preset_name_too_long": {
+    "message": "Der Name der Voreinstellung darf höchstens 30 Zeichen lang sein",
+    "description": "Validation error; the maximum is 30 UTF-16 code units."
+  },
+  "preset_name_invalid": {
+    "message": "Der Name der Voreinstellung darf nur Buchstaben, Zahlen, Leerzeichen, Bindestriche und Unterstriche enthalten",
+    "description": "Validation error; letters and numbers from all writing systems are accepted."
+  },
+  "preset_validation_error": {
+    "message": "Bitte behebe die Eingabefehler, bevor du die Voreinstellung speicherst",
+    "description": "Validation error."
+  },
+  "preset_limit": {
+    "message": "Es sind höchstens 20 Voreinstellungen erlaubt. Bitte lösche zuerst einige Voreinstellungen.",
+    "description": "Validation error."
+  },
+  "preset_replace_confirm": {
+    "message": "Eine Voreinstellung namens „$NAME$“ existiert bereits. Ersetzen?",
+    "description": "Confirmation before replacing a preset.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Home"
+      }
+    }
+  },
+  "preset_saved": {
+    "message": "Voreinstellung „$NAME$“ erfolgreich gespeichert!",
+    "description": "Status after saving a preset.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Home"
+      }
+    }
+  },
+  "preset_save_failed": {
+    "message": "Voreinstellung konnte nicht gespeichert werden – möglicherweise ist der Speicher voll",
+    "description": "Error saving a preset."
+  },
+  "preset_delete_confirm": {
+    "message": "Voreinstellung „$NAME$“ löschen?",
+    "description": "Confirmation before deleting a preset.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Home"
+      }
+    }
+  },
+  "preset_deleted": {
+    "message": "Voreinstellung „$NAME$“ gelöscht",
+    "description": "Status after deleting a preset.",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Home"
+      }
+    }
+  },
+  "preset_delete_failed": {
+    "message": "Voreinstellung konnte nicht gelöscht werden",
+    "description": "Error deleting a preset."
+  },
+  "presets_clear_confirm": {
+    "message": "Alle gespeicherten Voreinstellungen löschen? Dies kann nicht rückgängig gemacht werden.",
+    "description": "Confirmation before deleting all presets."
+  },
+  "presets_cleared": {
+    "message": "Alle Voreinstellungen gelöscht",
+    "description": "Status after deleting all presets."
+  },
+  "presets_clear_failed": {
+    "message": "Voreinstellungen konnten nicht gelöscht werden",
+    "description": "Error deleting all presets."
+  },
+  "override_enabled": {
+    "message": "Standortüberschreibung aktiviert",
+    "description": "Status after enabling the override."
+  },
+  "override_disabled": {
+    "message": "Standortüberschreibung deaktiviert",
+    "description": "Status after disabling the override."
+  },
+  "latitude_invalid": {
+    "message": "Der Breitengrad muss zwischen -90 und 90 liegen",
+    "description": "Latitude validation error."
+  },
+  "longitude_invalid": {
+    "message": "Der Längengrad muss zwischen -180 und 180 liegen",
+    "description": "Longitude validation error."
+  },
+  "accuracy_invalid": {
+    "message": "Die Genauigkeit muss mindestens 1 Meter betragen",
+    "description": "Accuracy validation error."
+  },
+  "heading_invalid": {
+    "message": "Die Richtung muss zwischen 0 und 360 Grad liegen oder leer sein",
+    "description": "Heading validation error."
+  },
+  "speed_invalid": {
+    "message": "Die Geschwindigkeit muss eine nicht negative Zahl oder leer sein",
+    "description": "Speed validation error."
+  },
+  "altitude_invalid": {
+    "message": "Die Höhe muss eine Zahl oder leer sein",
+    "description": "Altitude validation error."
+  },
+  "altitude_accuracy_invalid": {
+    "message": "Die Höhengenauigkeit muss eine nicht negative Zahl oder leer sein",
+    "description": "Altitude accuracy validation error."
+  },
+  "override_enable_first": {
+    "message": "Bitte aktiviere zuerst die Standortüberschreibung",
+    "description": "Error when applying an override."
+  },
+  "override_applied": {
+    "message": "✅ Standortüberschreibung erfolgreich angewendet!",
+    "description": "Status after applying an override."
+  },
+  "override_apply_failed": {
+    "message": "❌ Standortüberschreibung konnte nicht angewendet werden. Lade die Seite erneut.",
+    "description": "Error applying an override."
+  },
+  "override_cleared": {
+    "message": "🔄 Standortüberschreibung aufgehoben",
+    "description": "Status after clearing an override."
+  },
+  "override_clear_failed": {
+    "message": "❌ Standortüberschreibung konnte nicht aufgehoben werden",
+    "description": "Error clearing an override."
+  },
+  "override_active": {
+    "message": "Überschreibung aktiv:",
+    "description": "Heading for the current override."
+  },
+  "not_available": {
+    "message": "Nicht verfügbar",
+    "description": "Value is unavailable or not set."
+  },
+  "detail_latitude": {
+    "message": "Breitengrad: $VALUE$°",
+    "description": "Current latitude.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "50.813670"
+      }
+    }
+  },
+  "detail_longitude": {
+    "message": "Längengrad: $VALUE$°",
+    "description": "Current longitude.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "-2.474800"
+      }
+    }
+  },
+  "detail_accuracy": {
+    "message": "Genauigkeit: $VALUE$ Meter",
+    "description": "Current accuracy.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "detail_heading": {
+    "message": "Richtung: $VALUE$",
+    "description": "Current heading, including its unit or N/A.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "180°"
+      }
+    }
+  },
+  "detail_speed": {
+    "message": "Geschwindigkeit: $VALUE$",
+    "description": "Current speed, including its unit or N/A.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "10 m/s"
+      }
+    }
+  },
+  "detail_altitude": {
+    "message": "Höhe: $VALUE$",
+    "description": "Current altitude, including its unit or N/A.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "100 m"
+      }
+    }
+  },
+  "detail_altitude_accuracy": {
+    "message": "Höhengenauigkeit: $VALUE$",
+    "description": "Current altitude accuracy, including its unit or N/A.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "10 m"
+      }
+    }
+  },
+  "value_degrees": {
+    "message": "$VALUE$°",
+    "description": "Heading value in degrees.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "180"
+      }
+    }
+  },
+  "value_speed": {
+    "message": "$VALUE$ m/s",
+    "description": "Speed value in metres per second.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "10"
+      }
+    }
+  },
+  "value_metres": {
+    "message": "$VALUE$ m",
+    "description": "Distance value in metres.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "100"
+      }
+    }
+  },
+  "heading_auto_placeholder": {
+    "message": "Automatisch aus der Route berechnet",
+    "description": "Placeholder when heading is calculated from the route."
+  },
+  "heading_auto_label": {
+    "message": "Richtung (automatisch berechnet):",
+    "description": "Label when heading is calculated from the route."
+  },
+  "file_too_large": {
+    "message": "Die Datei ist zu groß. Die maximale Größe beträgt 5 MB.",
+    "description": "Route upload error."
+  },
+  "file_unsupported": {
+    "message": "Nicht unterstütztes Dateiformat. Bitte verwende KML-, GeoJSON- oder GPX-Dateien.",
+    "description": "Route upload error."
+  },
+  "file_empty": {
+    "message": "Die Datei scheint leer zu sein",
+    "description": "Route upload error detail."
+  },
+  "file_unsupported_short": {
+    "message": "Nicht unterstütztes Dateiformat",
+    "description": "Route upload error detail."
+  },
+  "file_no_coordinates": {
+    "message": "Keine gültigen Koordinaten in der Datei gefunden",
+    "description": "Route upload error detail."
+  },
+  "route_truncated": {
+    "message": "Die Route enthält $COUNT$ Punkte. Aus Leistungsgründen werden die ersten 10.000 Punkte verwendet.",
+    "description": "Warning when a route is truncated.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "12000"
+      }
+    }
+  },
+  "file_load_error": {
+    "message": "Fehler beim Laden der Datei: $DETAIL$",
+    "description": "Route upload error with diagnostic detail.",
+    "placeholders": {
+      "detail": {
+        "content": "$1",
+        "example": "File appears to be empty"
+      }
+    }
+  },
+  "file_load_unknown_error": {
+    "message": "Fehler beim Laden der Datei. Weitere Details findest du in der Konsole.",
+    "description": "Route upload error when the browser supplies an unknown diagnostic."
+  },
+  "file_info_name": {
+    "message": "Datei: $VALUE$",
+    "description": "Name of the uploaded route file. Keep VALUE exactly once.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "route.gpx"
+      }
+    }
+  },
+  "file_info_points": {
+    "message": "Punkte: $VALUE$",
+    "description": "Number of points in the uploaded route. Keep VALUE exactly once.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "20"
+      }
+    }
+  },
+  "file_info_duration": {
+    "message": "Dauer: $VALUE$",
+    "description": "Estimated duration of the uploaded route. Keep VALUE exactly once.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "~30s"
+      }
+    }
+  },
+  "route_duration": {
+    "message": "~$SECONDS$ s",
+    "description": "Estimated duration in seconds.",
+    "placeholders": {
+      "seconds": {
+        "content": "$1",
+        "example": "30"
+      }
+    }
+  },
+  "route_loaded": {
+    "message": "✅ Route geladen! Der Standort wurde auf den Startpunkt gesetzt. Du kannst jetzt die Position überwachen.",
+    "description": "Status after loading a route."
+  },
+  "route_initial_failed": {
+    "message": "Die Route wurde geladen, aber die Überschreibung konnte nicht angewendet werden. Lade die Seite erneut.",
+    "description": "Error applying the initial route point."
+  },
+  "route_upload_first": {
+    "message": "Bitte lade zuerst eine Routendatei hoch",
+    "description": "Error starting a route."
+  },
+  "route_already_playing": {
+    "message": "Die Route wird bereits abgespielt",
+    "description": "Status when a route is already running."
+  },
+  "route_started": {
+    "message": "🎬 Routensimulation gestartet",
+    "description": "Status after starting a route."
+  },
+  "route_paused": {
+    "message": "Routensimulation pausiert",
+    "description": "Status after pausing a route."
+  },
+  "route_reset": {
+    "message": "🔄 Route gestoppt. Position auf den Startpunkt zurückgesetzt.",
+    "description": "Status after stopping a route."
+  },
+  "route_stopped": {
+    "message": "Routensimulation gestoppt",
+    "description": "Status after stopping a route."
+  },
+  "route_completed": {
+    "message": "🏁 Route abgeschlossen! Die Position bleibt am Ziel.",
+    "description": "Status after finishing a route."
+  },
+  "route_simulation_completed": {
+    "message": "🏁 Routensimulation abgeschlossen!",
+    "description": "Status after finishing a route."
+  },
+  "route_override_error": {
+    "message": "Fehler beim Anwenden der Standortüberschreibung",
+    "description": "Error applying a route point."
+  },
+  "progress_latitude": {
+    "message": "Breitengrad: $VALUE$°",
+    "description": "Latitude of the current route point.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "50.813670"
+      }
+    }
+  },
+  "progress_longitude": {
+    "message": "Längengrad: $VALUE$°",
+    "description": "Longitude of the current route point.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "-2.474800"
+      }
+    }
+  },
+  "progress_step": {
+    "message": "Schritt: $CURRENT$ von $TOTAL$",
+    "description": "Current and total route points.",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "1"
+      },
+      "total": {
+        "content": "$2",
+        "example": "20"
+      }
+    }
+  },
+  "progress_time": {
+    "message": "Zeit: $VALUE$",
+    "description": "Timestamp of the current route point.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "2025-01-01T12:00:00Z"
+      }
+    }
+  },
+  "progress_percent": {
+    "message": "$VALUE$ %",
+    "description": "Route completion percentage.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "50"
+      }
+    }
+  },
+  "ui_location_override_panel": {
+    "message": "Standortüberschreibungsbereich",
+    "description": "Panel text: Location Override Panel"
+  },
+  "ui_location_override": {
+    "message": "📍 Standortüberschreibung",
+    "description": "Panel text: 📍 Location Override"
+  },
+  "ui_compact_ui": {
+    "message": "Kompakte Ansicht",
+    "description": "Panel text: Compact UI"
+  },
+  "ui_manual_override": {
+    "message": "Manuelle Überschreibung",
+    "description": "Panel text: Manual Override"
+  },
+  "ui_route_simulation": {
+    "message": "Routensimulation",
+    "description": "Panel text: Route Simulation"
+  },
+  "ui_enable_location_override": {
+    "message": "Standortüberschreibung aktivieren",
+    "description": "Panel text: Enable Location Override"
+  },
+  "ui_latitude": {
+    "message": "Breitengrad:",
+    "description": "Panel text: Latitude:"
+  },
+  "ui_range_90_to_90": {
+    "message": "Bereich: -90 bis 90",
+    "description": "Panel text: Range: -90 to 90"
+  },
+  "ui_longitude": {
+    "message": "Längengrad:",
+    "description": "Panel text: Longitude:"
+  },
+  "ui_range_180_to_180": {
+    "message": "Bereich: -180 bis 180",
+    "description": "Panel text: Range: -180 to 180"
+  },
+  "ui_accuracy_metres": {
+    "message": "Genauigkeit (Meter):",
+    "description": "Panel text: Accuracy (metres):"
+  },
+  "ui_minimum_1_metre": {
+    "message": "Minimum: 1 Meter",
+    "description": "Panel text: Minimum: 1 metre"
+  },
+  "ui_advanced_options": {
+    "message": "Erweiterte Optionen",
+    "description": "Panel text: Advanced options"
+  },
+  "ui_heading_degrees": {
+    "message": "Richtung (Grad):",
+    "description": "Panel text: Heading (degrees):"
+  },
+  "ui_range_0_360": {
+    "message": "Bereich: 0 - 360",
+    "description": "Panel text: Range: 0 - 360"
+  },
+  "ui_speed_metres_second": {
+    "message": "Geschwindigkeit (Meter/Sekunde):",
+    "description": "Panel text: Speed (metres/second):"
+  },
+  "ui_minimum_0_metres_second": {
+    "message": "Minimum: 0 Meter/Sekunde",
+    "description": "Panel text: Minimum: 0 metres/second"
+  },
+  "ui_altitude_metres": {
+    "message": "Höhe (Meter):",
+    "description": "Panel text: Altitude (metres):"
+  },
+  "ui_minimum_0_metres": {
+    "message": "Minimum: 0 Meter",
+    "description": "Panel text: Minimum: 0 metres"
+  },
+  "ui_altitude_accuracy_metres": {
+    "message": "Höhengenauigkeit (Meter):",
+    "description": "Panel text: Altitude Accuracy (metres):"
+  },
+  "ui_apply_override": {
+    "message": "Überschreibung anwenden",
+    "description": "Panel text: Apply Override"
+  },
+  "ui_clear_override": {
+    "message": "Überschreibung aufheben",
+    "description": "Panel text: Clear Override"
+  },
+  "ui_save": {
+    "message": "💾 Speichern",
+    "description": "Panel text: 💾 Save"
+  },
+  "ui_cancel": {
+    "message": "Abbrechen",
+    "description": "Panel text: Cancel"
+  },
+  "ui_current_override_status": {
+    "message": "📋 Aktueller Überschreibungsstatus",
+    "description": "Panel text: 📋 Current Override Status"
+  },
+  "ui_no_override_active": {
+    "message": "Keine Überschreibung aktiv",
+    "description": "Panel text: No override active"
+  },
+  "ui_help_usage": {
+    "message": "📖 Hilfe und Verwendung",
+    "description": "Panel text: 📖 Help & Usage"
+  },
+  "ui_how_to_use": {
+    "message": "Verwendung:",
+    "description": "Panel text: How to use:"
+  },
+  "ui_enable_the_location_override_toggle": {
+    "message": "Aktiviere die Standortüberschreibung",
+    "description": "Panel text: Enable the location override toggle"
+  },
+  "ui_enter_your_desired_coordinates_or_use_a_preset": {
+    "message": "Gib die gewünschten Koordinaten ein oder verwende eine Voreinstellung",
+    "description": "Panel text: Enter your desired coordinates or use a preset"
+  },
+  "ui_click_apply_override_to_activate": {
+    "message": "Klicke zum Aktivieren auf „Überschreibung anwenden“",
+    "description": "Panel text: Click \"Apply Override\" to activate"
+  },
+  "ui_refresh_the_page_to_see_the_new_location": {
+    "message": "Lade die Seite erneut, um den neuen Standort zu sehen",
+    "description": "Panel text: Refresh the page to see the new location"
+  },
+  "ui_notes": {
+    "message": "Hinweise:",
+    "description": "Panel text: Notes:"
+  },
+  "ui_the_override_persists_across_page_reloads": {
+    "message": "Die Überschreibung bleibt beim erneuten Laden der Seite bestehen",
+    "description": "Panel text: The override persists across page reloads"
+  },
+  "ui_works_with_all_geolocation_apis_getcurrentposition_watchposition": {
+    "message": "Funktioniert mit allen Geolokalisierungs-APIs (getCurrentPosition, watchPosition)",
+    "description": "Panel text: Works with all geolocation APIs (getCurrentPosition, watchPosition)"
+  },
+  "ui_use_clear_override_to_restore_normal_geolocation_behavior": {
+    "message": "Verwende „Überschreibung aufheben“, um das normale Geolokalisierungsverhalten wiederherzustellen",
+    "description": "Panel text: Use \"Clear Override\" to restore normal geolocation behavior"
+  },
+  "ui_changes_take_effect_immediately_on_new_geolocation_requests": {
+    "message": "Änderungen wirken sich sofort auf neue Geolokalisierungsanfragen aus",
+    "description": "Panel text: Changes take effect immediately on new geolocation requests"
+  },
+  "ui_upload_route_file": {
+    "message": "📁 Routendatei hochladen",
+    "description": "Panel text: 📁 Upload Route File"
+  },
+  "ui_choose_kml_geojson_or_gpx_file": {
+    "message": "KML-, GeoJSON- oder GPX-Datei auswählen",
+    "description": "Panel text: Choose KML, GeoJSON, or GPX file"
+  },
+  "ui_simulation_settings": {
+    "message": "⚙️ Simulationseinstellungen",
+    "description": "Panel text: ⚙️ Simulation Settings"
+  },
+  "ui_playback_speed": {
+    "message": "Wiedergabegeschwindigkeit:",
+    "description": "Panel text: Playback Speed:"
+  },
+  "ui_0_5x_half_speed": {
+    "message": "0.5x (halbe Geschwindigkeit)",
+    "description": "Panel text: 0.5x (Half speed)"
+  },
+  "ui_1x_real_time": {
+    "message": "1x (Echtzeit)",
+    "description": "Panel text: 1x (Real time)"
+  },
+  "ui_2x_double_speed": {
+    "message": "2x (doppelte Geschwindigkeit)",
+    "description": "Panel text: 2x (Double speed)"
+  },
+  "ui_5x_5x_speed": {
+    "message": "5x (fünffache Geschwindigkeit)",
+    "description": "Panel text: 5x (5x speed)"
+  },
+  "ui_10x_10x_speed": {
+    "message": "10x (zehnfache Geschwindigkeit)",
+    "description": "Panel text: 10x (10x speed)"
+  },
+  "ui_default_interval_seconds": {
+    "message": "Standardintervall (Sekunden):",
+    "description": "Panel text: Default Interval (seconds):"
+  },
+  "ui_used_when_timestamps_are_not_available": {
+    "message": "Wird verwendet, wenn keine Zeitstempel verfügbar sind",
+    "description": "Panel text: Used when timestamps are not available"
+  },
+  "ui_default_accuracy_metres": {
+    "message": "Standardgenauigkeit (Meter):",
+    "description": "Panel text: Default Accuracy (metres):"
+  },
+  "ui_randomize_accuracy": {
+    "message": "Genauigkeit zufällig variieren",
+    "description": "Panel text: Randomize Accuracy"
+  },
+  "ui_min_accuracy_metres": {
+    "message": "Min. Genauigkeit (Meter):",
+    "description": "Panel text: Min Accuracy (metres):"
+  },
+  "ui_max_accuracy_metres": {
+    "message": "Max. Genauigkeit (Meter):",
+    "description": "Panel text: Max Accuracy (metres):"
+  },
+  "ui_auto_calculate_bearing_to_next_point": {
+    "message": "Richtung zum nächsten Punkt automatisch berechnen",
+    "description": "Panel text: Auto-calculate bearing to next point"
+  },
+  "ui_when_enabled_heading_will_be_automatically_calculated_using": {
+    "message": "Wenn aktiviert, wird die Richtung anhand der nächsten Koordinate automatisch berechnet",
+    "description": "Panel text: When enabled, heading will be automatically calculated using the direction to the next coordinate"
+  },
+  "ui_randomize_speed": {
+    "message": "Geschwindigkeit zufällig variieren",
+    "description": "Panel text: Randomize Speed"
+  },
+  "ui_min_speed_m_s": {
+    "message": "Min. Geschwindigkeit (m/s):",
+    "description": "Panel text: Min Speed (m/s):"
+  },
+  "ui_max_speed_m_s": {
+    "message": "Max. Geschwindigkeit (m/s):",
+    "description": "Panel text: Max Speed (m/s):"
+  },
+  "ui_randomize_altitude": {
+    "message": "Höhe zufällig variieren",
+    "description": "Panel text: Randomize Altitude"
+  },
+  "ui_min_altitude_metres": {
+    "message": "Min. Höhe (Meter):",
+    "description": "Panel text: Min Altitude (metres):"
+  },
+  "ui_max_altitude_metres": {
+    "message": "Max. Höhe (Meter):",
+    "description": "Panel text: Max Altitude (metres):"
+  },
+  "ui_randomize_altitude_accuracy": {
+    "message": "Höhengenauigkeit zufällig variieren",
+    "description": "Panel text: Randomize Altitude Accuracy"
+  },
+  "ui_min_alt_accuracy_metres": {
+    "message": "Min. Höhengenauigkeit (Meter):",
+    "description": "Panel text: Min Alt. Accuracy (metres):"
+  },
+  "ui_max_alt_accuracy_metres": {
+    "message": "Max. Höhengenauigkeit (Meter):",
+    "description": "Panel text: Max Alt. Accuracy (metres):"
+  },
+  "ui_start_route": {
+    "message": "▶️ Route starten",
+    "description": "Panel text: ▶️ Start Route"
+  },
+  "ui_pause": {
+    "message": "⏸️ Pause",
+    "description": "Panel text: ⏸️ Pause"
+  },
+  "ui_stop": {
+    "message": "⏹️ Stoppen",
+    "description": "Panel text: ⏹️ Stop"
+  },
+  "ui_route_progress": {
+    "message": "🗺️ Routenfortschritt",
+    "description": "Panel text: 🗺️ Route Progress"
+  },
+  "ui_current_position": {
+    "message": "Aktuelle Position:",
+    "description": "Panel text: Current Position:"
+  },
+  "ui_add_a_valid_gpx_geojson_or_kml_file": {
+    "message": "Füge eine gültige GPX-, GeoJSON- oder KML-Datei hinzu",
+    "description": "Panel text: Add a valid GPX, GeoJSON or KML file"
+  },
+  "ui_choose_any_overrides_you_want_to_apply": {
+    "message": "Wähle die Überschreibungen aus, die du anwenden möchtest",
+    "description": "Panel text: Choose any overrides you want to apply"
+  },
+  "ui_you_can_choose_to_randomize_the_accuracy_speed": {
+    "message": "Du kannst die Werte für Genauigkeit, Geschwindigkeit, Höhe und Höhengenauigkeit zufällig variieren",
+    "description": "Panel text: You can choose to randomize the accuracy, speed, altitude and altitude accuracy values"
+  },
+  "ui_enable_the_auto_calculate_bearing_to_next_point": {
+    "message": "Aktiviere „Richtung zum nächsten Punkt automatisch berechnen“, um die Richtung zur nächsten Koordinate automatisch zu berechnen",
+    "description": "Panel text: Enable the \"Auto-calculate bearing to next point\" option if you want the route to automatically calculate the bearing to the next coordinate"
+  },
+  "ui_click_start_route_to_start_the_route_simulation": {
+    "message": "Klicke auf „Route starten“, um die Routensimulation zu starten",
+    "description": "Panel text: Click \"Start Route\" to start the route simulation"
+  },
+  "ui_route_will_carry_on_until_it_reaches_the": {
+    "message": "Die Route läuft bis zum Ende weiter. Dort bleibt die Geolokalisierungsposition am letzten Punkt",
+    "description": "Panel text: Route will carry on until it reaches the end. At the end, the geolocation position will stick to the last point"
+  },
+  "ui_altitude_and_time_values_are_taken_from_the": {
+    "message": "Höhen- und Zeitwerte werden aus der KML-/GPX-Datei übernommen, wenn sie verfügbar sind",
+    "description": "Panel text: Altitude and Time values are taken from the KML/GPX file when available"
+  },
+  "ui_if_any_values_are_put_in_the_overrides": {
+    "message": "Eingegebene Überschreibungswerte haben Vorrang vor den Werten aus der Datei",
+    "description": "Panel text: If any values are put in the overrides, they will take precedence over the file values"
+  },
+  "ui_randomized_values_will_be_different_on_each_route": {
+    "message": "Zufällig erzeugte Werte unterscheiden sich bei jedem Routenstart",
+    "description": "Panel text: Randomized values will be different on each route start"
+  },
+  "ui_e_g_50_81367": {
+    "message": "z. B. 50.81367",
+    "description": "Panel text: e.g., 50.81367"
+  },
+  "ui_e_g_2_47480": {
+    "message": "z. B. -2.47480",
+    "description": "Panel text: e.g., -2.47480"
+  },
+  "ui_e_g_10": {
+    "message": "z. B. 10",
+    "description": "Panel text: e.g., 10"
+  },
+  "ui_e_g_180": {
+    "message": "z. B. 180",
+    "description": "Panel text: e.g., 180"
+  },
+  "ui_e_g_100": {
+    "message": "z. B. 100",
+    "description": "Panel text: e.g., 100"
+  },
+  "ui_enter_preset_name": {
+    "message": "Namen der Voreinstellung eingeben...",
+    "description": "Panel text: Enter preset name..."
+  },
+  "ui_switch_between_comfortable_and_compact_ui_density": {
+    "message": "Zwischen komfortabler und kompakter Ansicht wechseln",
+    "description": "Panel text: Switch between comfortable and compact UI density"
+  }
+}

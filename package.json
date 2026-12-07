@@ -1,6 +1,6 @@
 {
   "name": "devtools-location-override",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Chrome/Edge DevTools extension for overriding geolocation during development",
   "keywords": [
     "chrome-extension",
@@ -18,7 +18,8 @@
   },
   "scripts": {
     "build": "echo 'No build process required for this extension'",
-    "pack": "web-ext build --source-dir . --artifacts-dir ./dist --ignore-files package.json package-lock.json node_modules/ .git/ .gitignore README.md PRIVACY.md *.md",
+    "test": "node --test scripts/test-i18n.js",
+    "pack": "web-ext build --source-dir . --artifacts-dir ./dist --ignore-files package.json package-lock.json node_modules/ scripts/ .git/ .gitignore README.md PRIVACY.md *.md",
     "pack-chrome": "node scripts/pack-chrome.js",
     "lint": "web-ext lint",
     "clean": "rimraf dist/",
