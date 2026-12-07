@@ -33,6 +33,20 @@
       }
     }
   },
+  "translation_review_notice": {
+    "message": "Please review this translation and help improve it by contributing: $LINK$",
+    "description": "Reminder shown for non-English catalogs. LINK points to the contribution guide.",
+    "placeholders": {
+      "link": {
+        "content": "$1",
+        "example": "contributing guide"
+      }
+    }
+  },
+  "translation_contributing_guide": {
+    "message": "contributing guide",
+    "description": "Link label for the repository's contribution guide."
+  },
   "add_preset": {
     "message": "+ Add preset",
     "description": "Button to add a saved location."
@@ -816,5 +830,13 @@
   "ui_switch_between_comfortable_and_compact_ui_density": {
     "message": "Switch between comfortable and compact UI density",
     "description": "Panel text: Switch between comfortable and compact UI density"
+  },
+  "support_buy_me_a_coffee": {
+    "message": "Buy me a coffee",
+    "description": "Link label inviting users to support the developer"
+  },
+  "support_contribute_on_github": {
+    "message": "Contribute on GitHub",
+    "description": "Link label inviting users to contribute to the project on GitHub"
   }
 }

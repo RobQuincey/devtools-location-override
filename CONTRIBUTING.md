@@ -10,7 +10,8 @@ See the developing section in the [`README`](README.md) to learn how to get star
 
 The extension uses Chromium's built-in localization. English is the default in
 [`_locales/en/messages.json`](_locales/en/messages.json); the German catalog
-[`_locales/de/messages.json`](_locales/de/messages.json) is a complete example.
+[`_locales/de/messages.json`](_locales/de/messages.json) and the French and
+Spanish catalogs are complete examples.
 To add a language:
 
 1. Copy that file to `_locales/<locale>/messages.json`, using a
