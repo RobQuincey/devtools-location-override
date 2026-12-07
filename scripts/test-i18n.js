@@ -174,6 +174,62 @@ test('localized route progress allows substitutions in a different order', () =>
     assert.equal(elements.currentStepLine.textContent, '10 / 2');
 });
 
+test('numeric GeoJSON timestamps display as strings and still determine playback timing', async () => {
+    const elements = Object.fromEntries(
+        ['currentLatLine', 'currentLngLine', 'currentStepLine', 'currentTimeLine', 'progressText']
+            .map(id => [id, { textContent: '' }])
+    );
+    elements.progressFill = { style: {} };
+    elements.playbackSpeed = { value: '1' };
+    elements.defaultInterval = { value: '1' };
+    const document = { addEventListener() {}, getElementById: id => elements[id] };
+    const context = makeContext(document);
+    const getLocalizedMessage = context.chrome.i18n.getMessage;
+    context.chrome.i18n.getMessage = (key, substitutions) => {
+        if (substitutions !== undefined &&
+            !(typeof substitutions === 'string' ||
+                (Array.isArray(substitutions) && substitutions.every(value => typeof value === 'string')))) {
+            throw new TypeError('Substitutions must be strings');
+        }
+        return getLocalizedMessage(key, substitutions);
+    };
+    context.chrome.tabs = { sendMessage: async () => {} };
+    context.console = { error() {} };
+    let delay;
+    context.setTimeout = (callback, milliseconds) => { delay = milliseconds; return 1; };
+    const { RouteSimulation } = loadPanel(context);
+    const route = Object.create(RouteSimulation.prototype);
+    route.routeData = route.parseGeoJSON(JSON.stringify({
+        type: 'FeatureCollection',
+        features: [1700000000000, 1700000005000].map(time => ({
+            type: 'Feature',
+            properties: { time },
+            geometry: { type: 'Point', coordinates: [-2, 50] }
+        }))
+    }));
+    Object.assign(route, {
+        tabId: 1,
+        isPlaying: true,
+        isPaused: false,
+        currentIndex: 0,
+        getAccuracy: () => 10,
+        getRouteAdvancedOptions: () => ({ altitude: null, altitudeAccuracy: null, heading: null, speed: null }),
+        showRouteStatus(text) { this.status = text; }
+    });
+
+    await route.simulateRoute();
+    assert.equal(route.status, undefined);
+    assert.equal(elements.currentTimeLine.textContent, 'Time: 1700000000000');
+    assert.equal(route.routeData[0].timestamp, 1700000000000);
+    assert.equal(route.currentIndex, 1);
+    assert.equal(delay, 5000);
+
+    route.updateCurrentPoint({ lat: 50, lng: -2, timestamp: '2025-01-01T00:00:00Z' }, 0);
+    assert.equal(elements.currentTimeLine.textContent, 'Time: 2025-01-01T00:00:00Z');
+    route.updateCurrentPoint({ lat: 50, lng: -2, timestamp: null }, 0);
+    assert.equal(elements.currentTimeLine.textContent, 'Time: N/A');
+});
+
 test('route upload localizes known errors and hides unknown browser diagnostics', async () => {
     const elements = Object.fromEntries(
         ['fileInfo', 'routeSettings', 'routeProgress'].map(id => [id, { style: {} }])

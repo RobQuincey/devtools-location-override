@@ -1371,7 +1371,7 @@ class RouteSimulation {
             point.lng.toFixed(6),
             String(index + 1),
             String(this.routeData.length),
-            point.timestamp || message('not_available')
+            String(point.timestamp || message('not_available'))
         );
     }
 
