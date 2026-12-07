@@ -830,5 +830,13 @@
   "ui_switch_between_comfortable_and_compact_ui_density": {
     "message": "Alternar entre una densidad de interfaz cómoda y compacta",
     "description": "Panel text: Switch between comfortable and compact UI density"
+  },
+  "support_buy_me_a_coffee": {
+    "message": "Invítame a un café",
+    "description": "Link label inviting users to support the developer"
+  },
+  "support_contribute_on_github": {
+    "message": "Contribuir en GitHub",
+    "description": "Link label inviting users to contribute to the project on GitHub"
   }
 }
