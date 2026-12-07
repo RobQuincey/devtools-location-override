@@ -47,6 +47,30 @@
     "message": "guía para contribuir",
     "description": "Link label for the repository's contribution guide."
   },
+  "translation_review_notice_english": {
+    "message": "Ayúdanos a mejorar nuestras traducciones colaborando: $LINK$",
+    "description": "Reminder shown when the browser language is English. LINK points to the contribution guide.",
+    "placeholders": {
+      "link": {
+        "content": "$1",
+        "example": "contributing guide"
+      }
+    }
+  },
+  "translation_unavailable_notice": {
+    "message": "Aún no hemos traducido al español. Puedes ayudar con una traducción: $LINK$",
+    "description": "Reminder shown when the browser language is not covered by the available translations.",
+    "placeholders": {
+      "link": {
+        "content": "$1",
+        "example": "contribute a translation"
+      }
+    }
+  },
+  "translation_contribute_link": {
+    "message": "contribuir con una traducción",
+    "description": "Link label inviting users whose language is not yet available to contribute a translation."
+  },
   "add_preset": {
     "message": "+ Añadir ajuste",
     "description": "Button to add a saved location."

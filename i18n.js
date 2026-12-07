@@ -12,7 +12,20 @@ function localizeDocument() {
 
     const translationNotice = document.getElementById('translationNotice');
     if (translationNotice) {
-        translationNotice.hidden = language.toLowerCase().split('-')[0] === 'en';
+        const preferredLanguage = chrome.i18n.getUILanguage().toLowerCase().split(/[-_]/)[0];
+        const supportedLanguages = ['de', 'en', 'es', 'fr'];
+        const isSupported = supportedLanguages.includes(preferredLanguage);
+        translationNotice.hidden = false;
+        translationNotice.dataset.i18nRich = isSupported && preferredLanguage === 'en'
+            ? 'translation_review_notice_english'
+            : isSupported
+                ? 'translation_review_notice'
+                : 'translation_unavailable_notice';
+
+        const translationLink = translationNotice.querySelector('a');
+        if (translationLink && !isSupported) {
+            translationLink.dataset.i18n = 'translation_contribute_link';
+        }
     }
 
     document.querySelectorAll('[data-i18n]').forEach(element => {

@@ -69,7 +69,14 @@ The interface is available in English, German, French, and Spanish, and follows 
 
 ## Development
 
+The panel uses local scripts loaded in order by `panel.html`: `i18n.js` for
+localization, `route-parsers.js` for route formats, `route-simulation.js` for
+route playback, and `panel.js` for the manual override and initialization.
+No bundler or remote scripts are required.
+
 ### Testing
+
+Run `npm test` for automated checks, then verify the extension in a browser:
 
 1. Load the extension in developer mode
 2. Open any website that uses geolocation, or use the included `test-page.html` file

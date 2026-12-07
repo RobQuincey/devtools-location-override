@@ -8,9 +8,9 @@ const root = path.join(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const catalog = JSON.parse(read('_locales/en/messages.json'));
 const germanCatalog = JSON.parse(read('_locales/de/messages.json'));
-const localizedCatalogs = Object.fromEntries(['de', 'fr', 'es'].map(locale => [
+const localizedCatalogs = Object.fromEntries(['en', 'de', 'fr', 'es'].map(locale => [
     locale,
-    JSON.parse(read(`_locales/${locale}/messages.json`))
+    locale === 'en' ? catalog : JSON.parse(read(`_locales/${locale}/messages.json`))
 ]));
 
 function getMessage(locale, key, substitutions = []) {
@@ -23,11 +23,14 @@ function getMessage(locale, key, substitutions = []) {
     });
 }
 
-function makeContext(document, locale = {}, storage = {}) {
+function makeContext(document, locale = {}, storage = {}, uiLanguage = 'en') {
     const context = vm.createContext({
         document,
         chrome: {
-            i18n: { getMessage: (key, values) => getMessage(locale, key, values) },
+            i18n: {
+                getMessage: (key, values) => getMessage(locale, key, values),
+                getUILanguage: () => uiLanguage
+            },
             storage: { local: {
                 get: async () => ({ userPresets: storage.userPresets || [] }),
                 set: async value => Object.assign(storage, value)
@@ -43,14 +46,17 @@ function makeContext(document, locale = {}, storage = {}) {
 }
 
 function loadPanel(context) {
-    vm.runInContext(read('panel.js'), context);
-    return vm.runInContext('({ LocationOverridePanel, RouteSimulation })', context);
+    for (const match of read('panel.html').matchAll(/<script src="([^"]+)"><\/script>/g)) {
+        if (match[1] !== 'i18n.js') vm.runInContext(read(match[1]), context);
+    }
+    return vm.runInContext('({ LocationOverridePanel, RouteSimulation, parseGeoJSON })', context);
 }
 
 test('all message references exist in the default catalog', () => {
     const manifest = JSON.parse(read('manifest.json'));
     assert.equal(manifest.default_locale, 'en');
-    const sources = ['manifest.json', 'devtools.html', 'panel.html', 'devtools.js', 'panel.js'];
+    const sources = ['manifest.json', 'devtools.html', 'panel.html', 'devtools.js', 'panel.js',
+        'route-simulation.js', 'route-parsers.js'];
     const patterns = [
         /__MSG_([A-Za-z0-9_]+)__/g,
         /data-i18n(?:-rich|-placeholder|-title|-aria-label)?="([^"]+)"/g,
@@ -130,7 +136,7 @@ test('document language follows the selected catalog', () => {
     assert.equal(document.documentElement.lang, 'fr-CA');
 });
 
-test('translation reminder is hidden for English and visible for translated catalogs', () => {
+test('translation reminder selects messages for supported and unsupported browser languages', () => {
     const makeDocument = () => {
         const link = {
             dataset: { i18n: 'translation_contributing_guide' },
@@ -155,16 +161,23 @@ test('translation reminder is hidden for English and visible for translated cata
         };
     };
 
-    const englishDocument = makeDocument();
-    vm.runInContext('localizeDocument()', makeContext(englishDocument, catalog));
-    assert.equal(englishDocument.notice.hidden, true);
-
-    for (const locale of ['fr', 'es', 'de']) {
+    for (const [locale, uiLanguage, noticeKey, linkKey] of [
+        ['en', 'en-US', 'translation_review_notice_english', 'translation_contributing_guide'],
+        ['fr', 'fr-CA', 'translation_review_notice', 'translation_contributing_guide'],
+        ['es', 'es-419', 'translation_review_notice', 'translation_contributing_guide'],
+        ['de', 'de-DE', 'translation_review_notice', 'translation_contributing_guide'],
+        ['en', 'ja-JP', 'translation_unavailable_notice', 'translation_contribute_link']
+    ]) {
         const document = makeDocument();
-        vm.runInContext('localizeDocument()', makeContext(document, localizedCatalogs[locale]));
-        assert.equal(document.notice.hidden, false, locale);
-        assert.ok(document.notice.children.includes(document.link), locale);
-        assert.equal(document.link.textContent, getMessage(localizedCatalogs[locale], 'translation_contributing_guide'));
+        vm.runInContext('localizeDocument()', makeContext(document, localizedCatalogs[locale], {}, uiLanguage));
+        assert.equal(document.notice.hidden, false, uiLanguage);
+        assert.equal(document.notice.dataset.i18nRich, noticeKey, uiLanguage);
+        assert.ok(document.notice.children.includes(document.link), uiLanguage);
+        assert.equal(document.link.textContent, getMessage(localizedCatalogs[locale], linkKey), uiLanguage);
+        const renderedMessage = document.notice.children.map(child => child.textContent).join('');
+        const expectedMessage = getMessage(localizedCatalogs[locale], noticeKey, '__LINK__')
+            .replace('__LINK__', getMessage(localizedCatalogs[locale], linkKey));
+        assert.equal(renderedMessage, expectedMessage, uiLanguage);
     }
 });
 
@@ -259,9 +272,9 @@ test('numeric GeoJSON timestamps display as strings and still determine playback
     context.console = { error() {} };
     let delay;
     context.setTimeout = (callback, milliseconds) => { delay = milliseconds; return 1; };
-    const { RouteSimulation } = loadPanel(context);
+    const { RouteSimulation, parseGeoJSON } = loadPanel(context);
     const route = Object.create(RouteSimulation.prototype);
-    route.routeData = route.parseGeoJSON(JSON.stringify({
+    route.routeData = parseGeoJSON(JSON.stringify({
         type: 'FeatureCollection',
         features: [1700000000000, 1700000005000].map(time => ({
             type: 'Feature',
@@ -290,6 +303,53 @@ test('numeric GeoJSON timestamps display as strings and still determine playback
     assert.equal(elements.currentTimeLine.textContent, 'Time: 2025-01-01T00:00:00Z');
     route.updateCurrentPoint({ lat: 50, lng: -2, timestamp: null }, 0);
     assert.equal(elements.currentTimeLine.textContent, 'Time: N/A');
+});
+
+test('route uploads use the parsers loaded by the panel for each supported format', async () => {
+    const document = { addEventListener() {} };
+    const context = makeContext(document);
+    const point = {
+        getAttribute: name => ({ lat: '50', lon: '-2' })[name],
+        querySelector: name => ({ ele: { textContent: '12' }, time: { textContent: '2025-01-01' } })[name]
+    };
+    context.DOMParser = class {
+        parseFromString(text, type) {
+            assert.equal(type, 'application/xml');
+            return {
+                querySelectorAll(selector) {
+                    if (text === 'kml' && selector === 'LineString coordinates') {
+                        return [{ textContent: '-2,50,12' }];
+                    }
+                    if (text === 'gpx' && selector === 'trkpt') return [point];
+                    return [];
+                }
+            };
+        }
+    };
+    const { RouteSimulation } = loadPanel(context);
+    const route = Object.create(RouteSimulation.prototype);
+    route.readFileAsText = async file => file.content;
+    route.displayFileInfo = async (name, count) => { route.info = { name, count }; };
+    route.showRouteStatus = text => { throw new Error(`Unexpected status: ${text}`); };
+
+    const geojson = JSON.stringify({
+        type: 'Feature',
+        properties: { time: '2025-01-01' },
+        geometry: { type: 'Point', coordinates: [-2, 50, 12] }
+    });
+    for (const [name, content, timestamp] of [
+        ['route.kml', 'kml', undefined],
+        ['route.geojson', geojson, '2025-01-01'],
+        ['route.json', geojson, '2025-01-01'],
+        ['route.gpx', 'gpx', '2025-01-01']
+    ]) {
+        await route.handleFileUpload({ name, content, size: content.length });
+        assert.deepEqual(route.info, { name, count: 1 });
+        assert.equal(route.routeData[0].lat, 50);
+        assert.equal(route.routeData[0].lng, -2);
+        assert.equal(route.routeData[0].altitude, 12);
+        assert.equal(route.routeData[0].timestamp, timestamp);
+    }
 });
 
 test('route upload localizes known errors and hides unknown browser diagnostics', async () => {
