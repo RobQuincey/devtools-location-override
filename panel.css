@@ -549,6 +549,18 @@ body {
     border-top: 1px solid var(--border-color);
 }
 
+.translation-notice {
+    margin: 0 24px 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: var(--font-size-small);
+}
+
+.translation-notice a {
+    color: var(--primary-color);
+}
+
 .help-section details {
     cursor: pointer;
 }

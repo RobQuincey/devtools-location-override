@@ -33,6 +33,20 @@
       }
     }
   },
+  "translation_review_notice": {
+    "message": "Bitte überprüfe diese Übersetzung und hilf mit, sie durch deinen Beitrag zu verbessern: $LINK$",
+    "description": "Reminder shown for non-English catalogs. LINK points to the contribution guide.",
+    "placeholders": {
+      "link": {
+        "content": "$1",
+        "example": "contributing guide"
+      }
+    }
+  },
+  "translation_contributing_guide": {
+    "message": "Leitfaden zum Mitwirken",
+    "description": "Link label for the repository's contribution guide."
+  },
   "add_preset": {
     "message": "+ Voreinstellung hinzufügen",
     "description": "Button to add a saved location."

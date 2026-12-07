@@ -8,6 +8,10 @@ const root = path.join(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const catalog = JSON.parse(read('_locales/en/messages.json'));
 const germanCatalog = JSON.parse(read('_locales/de/messages.json'));
+const localizedCatalogs = Object.fromEntries(['de', 'fr', 'es'].map(locale => [
+    locale,
+    JSON.parse(read(`_locales/${locale}/messages.json`))
+]));
 
 function getMessage(locale, key, substitutions = []) {
     const entry = locale[key] || catalog[key];
@@ -88,6 +92,7 @@ test('localizes text and attributes safely and permits link reordering', () => {
     };
     const document = {
         documentElement: {},
+        getElementById: () => null,
         querySelectorAll(selector) {
             return ({
                 '[data-i18n]': [text],
@@ -117,11 +122,50 @@ test('localizes text and attributes safely and permits link reordering', () => {
 test('document language follows the selected catalog', () => {
     const document = {
         documentElement: {},
+        getElementById: () => null,
         querySelectorAll: () => []
     };
     const context = makeContext(document, { locale_language: { message: 'fr-CA' } });
     vm.runInContext('localizeDocument()', context);
     assert.equal(document.documentElement.lang, 'fr-CA');
+});
+
+test('translation reminder is hidden for English and visible for translated catalogs', () => {
+    const makeDocument = () => {
+        const link = {
+            dataset: { i18n: 'translation_contributing_guide' },
+            textContent: 'contributing guide'
+        };
+        const notice = {
+            hidden: true,
+            dataset: { i18nRich: 'translation_review_notice' },
+            querySelector: () => link,
+            replaceChildren(...children) { this.children = children; }
+        };
+        return {
+            documentElement: {},
+            getElementById: id => id === 'translationNotice' ? notice : null,
+            querySelectorAll: selector => ({
+                '[data-i18n]': [link],
+                '[data-i18n-rich]': [notice]
+            })[selector] || [],
+            createTextNode: value => ({ textContent: value }),
+            notice,
+            link
+        };
+    };
+
+    const englishDocument = makeDocument();
+    vm.runInContext('localizeDocument()', makeContext(englishDocument, catalog));
+    assert.equal(englishDocument.notice.hidden, true);
+
+    for (const locale of ['fr', 'es', 'de']) {
+        const document = makeDocument();
+        vm.runInContext('localizeDocument()', makeContext(document, localizedCatalogs[locale]));
+        assert.equal(document.notice.hidden, false, locale);
+        assert.ok(document.notice.children.includes(document.link), locale);
+        assert.equal(document.link.textContent, getMessage(localizedCatalogs[locale], 'translation_contributing_guide'));
+    }
 });
 
 test('German catalog covers all messages and preserves their placeholders', () => {
@@ -141,10 +185,28 @@ test('German catalog covers all messages and preserves their placeholders', () =
     assert.equal(getMessage(germanCatalog, 'progress_step', ['2', '10']), 'Schritt: 2 von 10');
 });
 
+test('French and Spanish catalogs cover all messages and preserve their placeholders', () => {
+    const placeholders = text => Array.from(
+        text.matchAll(/\$([A-Za-z0-9_]+)\$/g), match => match[1].toLowerCase()
+    ).sort();
+    for (const locale of ['fr', 'es']) {
+        const translatedCatalog = localizedCatalogs[locale];
+        assert.deepEqual(Object.keys(translatedCatalog).sort(), Object.keys(catalog).sort(), locale);
+        for (const [key, english] of Object.entries(catalog)) {
+            const translated = translatedCatalog[key];
+            assert.ok(translated.message, `${locale}.${key} needs a message`);
+            assert.deepEqual(placeholders(translated.message), placeholders(english.message), `${locale}.${key}`);
+            assert.deepEqual(translated.placeholders, english.placeholders, `${locale}.${key}`);
+        }
+        assert.ok(translatedCatalog.extension_description.message.length <= 132, locale);
+    }
+});
+
 test('German catalog localizes the document language and panel text', () => {
     const text = { dataset: { i18n: 'ui_manual_override' }, textContent: '' };
     const document = {
         documentElement: {},
+        getElementById: () => null,
         querySelectorAll: selector => selector === '[data-i18n]' ? [text] : []
     };
     const context = makeContext(document, germanCatalog);

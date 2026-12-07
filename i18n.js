@@ -7,7 +7,13 @@ function message(key, substitutions) {
 }
 
 function localizeDocument() {
-    document.documentElement.lang = message('locale_language');
+    const language = message('locale_language');
+    document.documentElement.lang = language;
+
+    const translationNotice = document.getElementById('translationNotice');
+    if (translationNotice) {
+        translationNotice.hidden = language.toLowerCase().split('-')[0] === 'en';
+    }
 
     document.querySelectorAll('[data-i18n]').forEach(element => {
         element.textContent = message(element.dataset.i18n);
