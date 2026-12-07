@@ -3,24 +3,24 @@
 <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'self'">
-    <title>Location Override Panel</title>
+    <title data-i18n="ui_location_override_panel"></title>
     <link rel="stylesheet" href="panel.css">
 </head>
 <body>
     <div class="container">
 
         <div class="toolbar">
-            <span class="toolbar-title">📍 Location Override</span>
-            <label class="mini-toggle" title="Switch between comfortable and compact UI density">
+            <span class="toolbar-title" data-i18n="ui_location_override"></span>
+            <label class="mini-toggle" data-i18n-title="ui_switch_between_comfortable_and_compact_ui_density">
                 <input type="checkbox" id="compactModeToggle">
                 <span class="mini-toggle-track"><span class="mini-toggle-thumb"></span></span>
-                <span class="mini-toggle-label">Compact UI</span>
+                <span class="mini-toggle-label" data-i18n="ui_compact_ui"></span>
             </label>
         </div>
 
         <div class="tabs">
-            <button class="tab-button active" data-tab="manual">Manual Override</button>
-            <button class="tab-button" data-tab="route">Route Simulation</button>
+            <button class="tab-button active" data-tab="manual" data-i18n="ui_manual_override"></button>
+            <button class="tab-button" data-tab="route" data-i18n="ui_route_simulation"></button>
         </div>
 
         <div class="tab-content active" id="manual-tab">
@@ -29,75 +29,75 @@
                 <label class="toggle">
                     <input type="checkbox" id="enableOverride">
                     <span class="slider"></span>
-                    <span class="label">Enable Location Override</span>
+                    <span class="label" data-i18n="ui_enable_location_override"></span>
                 </label>
             </div>
 
             <div class="location-inputs" id="locationInputs">
                 <div class="input-group">
-                    <label for="latitude">Latitude:</label>
-                    <input type="number" id="latitude" step="any" placeholder="e.g., 50.81367" value="50.81367">
-                    <small>Range: -90 to 90</small>
+                    <label for="latitude" data-i18n="ui_latitude"></label>
+                    <input type="number" id="latitude" step="any" data-i18n-placeholder="ui_e_g_50_81367" value="50.81367">
+                    <small data-i18n="ui_range_90_to_90"></small>
                 </div>
 
                 <div class="input-group">
-                    <label for="longitude">Longitude:</label>
-                    <input type="number" id="longitude" step="any" placeholder="e.g., -2.47480" value="-2.47480">
-                    <small>Range: -180 to 180</small>
+                    <label for="longitude" data-i18n="ui_longitude"></label>
+                    <input type="number" id="longitude" step="any" data-i18n-placeholder="ui_e_g_2_47480" value="-2.47480">
+                    <small data-i18n="ui_range_180_to_180"></small>
                 </div>
 
                 <div class="input-group">
-                    <label for="accuracy">Accuracy (metres):</label>
-                    <input type="number" id="accuracy" min="1" placeholder="e.g., 10" value="10">
-                    <small>Minimum: 1 metre</small>
+                    <label for="accuracy" data-i18n="ui_accuracy_metres"></label>
+                    <input type="number" id="accuracy" min="1" data-i18n-placeholder="ui_e_g_10" value="10">
+                    <small data-i18n="ui_minimum_1_metre"></small>
                 </div>
 
                 <details class="advanced-options" id="advancedOptions">
-                    <summary>Advanced options</summary>
+                    <summary data-i18n="ui_advanced_options"></summary>
                     <div class="advanced-content">
                         <div class="input-group">
-                            <label for="heading">Heading (degrees):</label>
-                            <input type="number" id="heading" min="0" placeholder="e.g., 180" value="">
-                            <small>Range: 0 - 360</small>
+                            <label for="heading" data-i18n="ui_heading_degrees"></label>
+                            <input type="number" id="heading" min="0" data-i18n-placeholder="ui_e_g_180" value="">
+                            <small data-i18n="ui_range_0_360"></small>
                         </div>
 
                         <div class="input-group">
-                            <label for="speed">Speed (metres/second):</label>
-                            <input type="number" id="speed" min="0" placeholder="e.g., 10" value="">
-                            <small>Minimum: 0 metres/second</small>
+                            <label for="speed" data-i18n="ui_speed_metres_second"></label>
+                            <input type="number" id="speed" min="0" data-i18n-placeholder="ui_e_g_10" value="">
+                            <small data-i18n="ui_minimum_0_metres_second"></small>
                         </div>
 
                         <div class="input-group">
-                            <label for="altitude">Altitude (metres):</label>
-                            <input type="number" id="altitude" placeholder="e.g., 100" value="">
-                            <small>Minimum: 0 metres</small>
+                            <label for="altitude" data-i18n="ui_altitude_metres"></label>
+                            <input type="number" id="altitude" data-i18n-placeholder="ui_e_g_100" value="">
+                            <small data-i18n="ui_minimum_0_metres"></small>
                         </div>
 
                         <div class="input-group">
-                            <label for="altitudeAccuracy">Altitude Accuracy (metres):</label>
-                            <input type="number" id="altitudeAccuracy" min="0" placeholder="e.g., 10" value="">
-                            <small>Minimum: 0 metres</small>
+                            <label for="altitudeAccuracy" data-i18n="ui_altitude_accuracy_metres"></label>
+                            <input type="number" id="altitudeAccuracy" min="0" data-i18n-placeholder="ui_e_g_10" value="">
+                            <small data-i18n="ui_minimum_0_metres"></small>
                         </div>
                     </div>
                 </details>
 
                 <div class="action-buttons">
-                    <button id="applyBtn" class="apply-btn">Apply Override</button>
-                    <button id="clearBtn" class="clear-btn">Clear Override</button>
+                    <button id="applyBtn" class="apply-btn" data-i18n="ui_apply_override"></button>
+                    <button id="clearBtn" class="clear-btn" data-i18n="ui_clear_override"></button>
                 </div>
 
                 <div class="preset-section">
-                    <label>Your presets: <a href="#" id="clearPresetsLink" class="clear-link">clear all</a></label>
+                    <label data-i18n-rich="your_presets"><a href="#" id="clearPresetsLink" class="clear-link" data-i18n="clear_all"></a></label>
                     <div class="preset-buttons" id="presetButtons">
                         <!-- User presets will be dynamically loaded here -->
                     </div>
                     <div class="preset-management" id="presetManagement" style="display: none;">
                         <div class="input-group">
-                            <input type="text" id="presetName" placeholder="Enter preset name..." maxlength="30">
+                            <input type="text" id="presetName" data-i18n-placeholder="ui_enter_preset_name" maxlength="30">
                         </div>
                         <div class="preset-actions">
-                            <button id="savePresetBtn" class="save-preset-btn">💾 Save</button>
-                            <button id="cancelPresetBtn" class="cancel-preset-btn">Cancel</button>
+                            <button id="savePresetBtn" class="save-preset-btn" data-i18n="ui_save"></button>
+                            <button id="cancelPresetBtn" class="cancel-preset-btn" data-i18n="ui_cancel"></button>
                         </div>
                     </div>
                 </div>
@@ -109,30 +109,30 @@
         </div>
 
         <div class="info-section">
-            <h3>📋 Current Override Status</h3>
+            <h3 data-i18n="ui_current_override_status"></h3>
             <div id="currentLocation" class="current-location">
-                <p>No override active</p>
+                <p data-i18n="ui_no_override_active"></p>
             </div>
         </div>
 
         <div class="help-section">
             <details>
-                <summary>📖 Help & Usage</summary>
+                <summary data-i18n="ui_help_usage"></summary>
                 <div class="help-content">
-                    <h4>How to use:</h4>
+                    <h4 data-i18n="ui_how_to_use"></h4>
                     <ol>
-                        <li>Enable the location override toggle</li>
-                        <li>Enter your desired coordinates or use a preset</li>
-                        <li>Click "Apply Override" to activate</li>
-                        <li>Refresh the page to see the new location</li>
+                        <li data-i18n="ui_enable_the_location_override_toggle"></li>
+                        <li data-i18n="ui_enter_your_desired_coordinates_or_use_a_preset"></li>
+                        <li data-i18n="ui_click_apply_override_to_activate"></li>
+                        <li data-i18n="ui_refresh_the_page_to_see_the_new_location"></li>
                     </ol>
                     
-                    <h4>Notes:</h4>
+                    <h4 data-i18n="ui_notes"></h4>
                     <ul>
-                        <li>The override persists across page reloads</li>
-                        <li>Works with all geolocation APIs (getCurrentPosition, watchPosition)</li>
-                        <li>Use "Clear Override" to restore normal geolocation behavior</li>
-                        <li>Changes take effect immediately on new geolocation requests</li>
+                        <li data-i18n="ui_the_override_persists_across_page_reloads"></li>
+                        <li data-i18n="ui_works_with_all_geolocation_apis_getcurrentposition_watchposition"></li>
+                        <li data-i18n="ui_use_clear_override_to_restore_normal_geolocation_behavior"></li>
+                        <li data-i18n="ui_changes_take_effect_immediately_on_new_geolocation_requests"></li>
                     </ul>
                 </div>
             </details>
@@ -142,41 +142,39 @@
         <div class="tab-content" id="route-tab">
             <div class="route-controls">
                 <div class="file-upload-section">
-                    <h3>📁 Upload Route File</h3>
+                    <h3 data-i18n="ui_upload_route_file"></h3>
                     <div class="file-input-container">
                         <input type="file" id="routeFile" accept=".kml,.geojson,.json,.gpx" class="file-input">
-                        <label for="routeFile" class="file-input-label">
-                            Choose KML, GeoJSON, or GPX file
-                        </label>
+                        <label for="routeFile" class="file-input-label" data-i18n="ui_choose_kml_geojson_or_gpx_file"></label>
                     </div>
                     <div class="file-info" id="fileInfo" style="display: none;">
-                        <p><strong>File:</strong> <span id="fileName"></span></p>
-                        <p><strong>Points:</strong> <span id="pointCount"></span></p>
-                        <p><strong>Duration:</strong> <span id="routeDuration"></span></p>
+                        <p id="fileName"></p>
+                        <p id="pointCount"></p>
+                        <p id="routeDuration"></p>
                     </div>
                 </div>
 
                 <div class="route-settings" id="routeSettings" style="display: none;">
-                    <h3>⚙️ Simulation Settings</h3>
+                    <h3 data-i18n="ui_simulation_settings"></h3>
                     <div class="input-group">
-                        <label for="playbackSpeed">Playback Speed:</label>
+                        <label for="playbackSpeed" data-i18n="ui_playback_speed"></label>
                         <select id="playbackSpeed">
-                            <option value="0.5">0.5x (Half speed)</option>
-                            <option value="1" selected>1x (Real time)</option>
-                            <option value="2">2x (Double speed)</option>
-                            <option value="5">5x (5x speed)</option>
-                            <option value="10">10x (10x speed)</option>
+                            <option value="0.5" data-i18n="ui_0_5x_half_speed"></option>
+                            <option value="1" selected data-i18n="ui_1x_real_time"></option>
+                            <option value="2" data-i18n="ui_2x_double_speed"></option>
+                            <option value="5" data-i18n="ui_5x_5x_speed"></option>
+                            <option value="10" data-i18n="ui_10x_10x_speed"></option>
                         </select>
                     </div>
                     
                     <div class="input-group">
-                        <label for="defaultInterval">Default Interval (seconds):</label>
+                        <label for="defaultInterval" data-i18n="ui_default_interval_seconds"></label>
                         <input type="number" id="defaultInterval" min="0.1" step="0.1" value="1.0">
-                        <small>Used when timestamps are not available</small>
+                        <small data-i18n="ui_used_when_timestamps_are_not_available"></small>
                     </div>
 
                     <div class="input-group">
-                        <label for="defaultAccuracy">Default Accuracy (metres):</label>
+                        <label for="defaultAccuracy" data-i18n="ui_default_accuracy_metres"></label>
                         <input type="number" id="defaultAccuracy" min="1" value="10">
                     </div>
 
@@ -184,110 +182,110 @@
                         <label class="toggle">
                             <input type="checkbox" id="randomizeAccuracy">
                             <span class="slider"></span>
-                            <span class="label">Randomize Accuracy</span>
+                            <span class="label" data-i18n="ui_randomize_accuracy"></span>
                         </label>
                     </div>
 
                     <div class="accuracy-range" id="accuracyRange" style="display: none;">
                         <div class="input-group">
-                            <label for="minAccuracy">Min Accuracy (metres):</label>
+                            <label for="minAccuracy" data-i18n="ui_min_accuracy_metres"></label>
                             <input type="number" id="minAccuracy" min="1" value="5">
                         </div>
                         <div class="input-group">
-                            <label for="maxAccuracy">Max Accuracy (metres):</label>
+                            <label for="maxAccuracy" data-i18n="ui_max_accuracy_metres"></label>
                             <input type="number" id="maxAccuracy" min="1" value="20">
                         </div>
                     </div>
 
                     <details class="advanced-options" id="routeAdvancedOptions">
-                        <summary>Advanced options</summary>
+                        <summary data-i18n="ui_advanced_options"></summary>
                         <div class="advanced-content">
                             <div class="toggle-section">
                                 <label class="toggle">
                                     <input type="checkbox" id="calculateBearing">
                                     <span class="slider"></span>
-                                    <span class="label">Auto-calculate bearing to next point</span>
+                                    <span class="label" data-i18n="ui_auto_calculate_bearing_to_next_point"></span>
                                 </label>
-                                <small>When enabled, heading will be automatically calculated using the direction to the next coordinate</small>
+                                <small data-i18n="ui_when_enabled_heading_will_be_automatically_calculated_using"></small>
                             </div>
 
                             <div class="input-group">
-                                <label for="routeHeading">Heading (degrees):</label>
-                                <input type="number" id="routeHeading" min="0" placeholder="e.g., 180" value="">
-                                <small>Range: 0 - 360</small>
+                                <label for="routeHeading" data-i18n="ui_heading_degrees"></label>
+                                <input type="number" id="routeHeading" min="0" data-i18n-placeholder="ui_e_g_180" value="">
+                                <small data-i18n="ui_range_0_360"></small>
                             </div>
 
                             <div class="input-group">
-                                <label for="routeSpeed">Speed (metres/second):</label>
-                                <input type="number" id="routeSpeed" min="0" placeholder="e.g., 10" value="">
-                                <small>Minimum: 0 metres/second</small>
+                                <label for="routeSpeed" data-i18n="ui_speed_metres_second"></label>
+                                <input type="number" id="routeSpeed" min="0" data-i18n-placeholder="ui_e_g_10" value="">
+                                <small data-i18n="ui_minimum_0_metres_second"></small>
                             </div>
 
                             <div class="toggle-section">
                                 <label class="toggle">
                                     <input type="checkbox" id="randomizeSpeed">
                                     <span class="slider"></span>
-                                    <span class="label">Randomize Speed</span>
+                                    <span class="label" data-i18n="ui_randomize_speed"></span>
                                 </label>
                             </div>
 
                             <div class="accuracy-range" id="speedRange" style="display: none;">
                                 <div class="input-group">
-                                    <label for="minSpeed">Min Speed (m/s):</label>
+                                    <label for="minSpeed" data-i18n="ui_min_speed_m_s"></label>
                                     <input type="number" id="minSpeed" min="0" step="0.1" value="1.0">
                                 </div>
                                 <div class="input-group">
-                                    <label for="maxSpeed">Max Speed (m/s):</label>
+                                    <label for="maxSpeed" data-i18n="ui_max_speed_m_s"></label>
                                     <input type="number" id="maxSpeed" min="0" step="0.1" value="5.0">
                                 </div>
                             </div>
 
                             <div class="input-group">
-                                <label for="routeAltitude">Altitude (metres):</label>
-                                <input type="number" id="routeAltitude" placeholder="e.g., 100" value="">
-                                <small>Minimum: 0 metres</small>
+                                <label for="routeAltitude" data-i18n="ui_altitude_metres"></label>
+                                <input type="number" id="routeAltitude" data-i18n-placeholder="ui_e_g_100" value="">
+                                <small data-i18n="ui_minimum_0_metres"></small>
                             </div>
 
                             <div class="toggle-section">
                                 <label class="toggle">
                                     <input type="checkbox" id="randomizeAltitude">
                                     <span class="slider"></span>
-                                    <span class="label">Randomize Altitude</span>
+                                    <span class="label" data-i18n="ui_randomize_altitude"></span>
                                 </label>
                             </div>
 
                             <div class="accuracy-range" id="altitudeRange" style="display: none;">
                                 <div class="input-group">
-                                    <label for="minAltitude">Min Altitude (metres):</label>
+                                    <label for="minAltitude" data-i18n="ui_min_altitude_metres"></label>
                                     <input type="number" id="minAltitude" min="0" value="50">
                                 </div>
                                 <div class="input-group">
-                                    <label for="maxAltitude">Max Altitude (metres):</label>
+                                    <label for="maxAltitude" data-i18n="ui_max_altitude_metres"></label>
                                     <input type="number" id="maxAltitude" min="0" value="150">
                                 </div>
                             </div>
 
                             <div class="input-group">
-                                <label for="routeAltitudeAccuracy">Altitude Accuracy (metres):</label>
-                                <input type="number" id="routeAltitudeAccuracy" min="0" placeholder="e.g., 10" value="">
-                                <small>Minimum: 0 metres</small>
+                                <label for="routeAltitudeAccuracy" data-i18n="ui_altitude_accuracy_metres"></label>
+                                <input type="number" id="routeAltitudeAccuracy" min="0" data-i18n-placeholder="ui_e_g_10" value="">
+                                <small data-i18n="ui_minimum_0_metres"></small>
                             </div>
 
                             <div class="toggle-section">
                                 <label class="toggle">
                                     <input type="checkbox" id="randomizeAltitudeAccuracy">
                                     <span class="slider"></span>
-                                    <span class="label">Randomize Altitude Accuracy</span>
+                                    <span class="label" data-i18n="ui_randomize_altitude_accuracy"></span>
                                 </label>
                             </div>
 
                             <div class="accuracy-range" id="altitudeAccuracyRange" style="display: none;">
                                 <div class="input-group">
-                                    <label for="minAltitudeAccuracy">Min Alt. Accuracy (metres):</label>
+                                    <label for="minAltitudeAccuracy" data-i18n="ui_min_alt_accuracy_metres"></label>
                                     <input type="number" id="minAltitudeAccuracy" min="0" value="5">
                                 </div>
                                 <div class="input-group">
-                                    <label for="maxAltitudeAccuracy">Max Alt. Accuracy (metres):</label>
+                                    <label for="maxAltitudeAccuracy" data-i18n="ui_max_alt_accuracy_metres"></label>
                                     <input type="number" id="maxAltitudeAccuracy" min="0" value="25">
                                 </div>
                             </div>
@@ -295,9 +293,9 @@
                     </details>
 
                     <div class="action-buttons">
-                        <button id="startRouteBtn" class="apply-btn">▶️ Start Route</button>
-                        <button id="pauseRouteBtn" class="pause-btn" disabled>⏸️ Pause</button>
-                        <button id="stopRouteBtn" class="clear-btn" disabled>⏹️ Stop</button>
+                        <button id="startRouteBtn" class="apply-btn" data-i18n="ui_start_route"></button>
+                        <button id="pauseRouteBtn" class="pause-btn" disabled data-i18n="ui_pause"></button>
+                        <button id="stopRouteBtn" class="clear-btn" disabled data-i18n="ui_stop"></button>
                     </div>
                 </div>
 
@@ -306,7 +304,7 @@
                 </div>
                 
                 <div class="route-progress" id="routeProgress" style="display: none;">
-                    <h3>🗺️ Route Progress</h3>
+                    <h3 data-i18n="ui_route_progress"></h3>
                     <div class="progress-bar-container">
                         <div class="progress-bar">
                             <div class="progress-fill" id="progressFill"></div>
@@ -314,11 +312,11 @@
                         <span class="progress-text" id="progressText">0%</span>
                     </div>
                     <div class="current-point" id="currentPoint">
-                        <p><strong>Current Position:</strong></p>
-                        <p>Latitude: <span id="currentLat">-</span>°</p>
-                        <p>Longitude: <span id="currentLng">-</span>°</p>
-                        <p>Step: <span id="currentStep">-</span> of <span id="totalSteps">-</span></p>
-                        <p>Time: <span id="currentTime">-</span></p>
+                        <p><strong data-i18n="ui_current_position"></strong></p>
+                        <p id="currentLatLine"></p>
+                        <p id="currentLngLine"></p>
+                        <p id="currentStepLine"></p>
+                        <p id="currentTimeLine"></p>
                     </div>
                 </div>
 
@@ -327,23 +325,23 @@
 
             <div class="help-section">
                 <details>
-                    <summary>📖 Help & Usage</summary>
+                    <summary data-i18n="ui_help_usage"></summary>
                     <div class="help-content">
-                        <h4>How to use:</h4>
+                        <h4 data-i18n="ui_how_to_use"></h4>
                         <ol>
-                            <li>Add a valid GPX, GeoJSON or KML file</li>
-                            <li>Choose any overrides you want to apply</li>
-                            <li>You can choose to randomize the accuracy, speed, altitude and altitude accuracy values</li>
-                            <li>Enable the "Auto-calculate bearing to next point" option if you want the route to automatically calculate the bearing to the next coordinate</li>
-                            <li>Click "Start Route" to start the route simulation</li>
-                            <li>Route will carry on until it reaches the end. At the end, the geolocation position will stick to the last point</li>
+                            <li data-i18n="ui_add_a_valid_gpx_geojson_or_kml_file"></li>
+                            <li data-i18n="ui_choose_any_overrides_you_want_to_apply"></li>
+                            <li data-i18n="ui_you_can_choose_to_randomize_the_accuracy_speed"></li>
+                            <li data-i18n="ui_enable_the_auto_calculate_bearing_to_next_point"></li>
+                            <li data-i18n="ui_click_start_route_to_start_the_route_simulation"></li>
+                            <li data-i18n="ui_route_will_carry_on_until_it_reaches_the"></li>
                         </ol>
                         
-                        <h4>Notes:</h4>
+                        <h4 data-i18n="ui_notes"></h4>
                         <ul>
-                            <li>Altitude and Time values are taken from the KML/GPX file when available</li>
-                            <li>If any values are put in the overrides, they will take precedence over the file values</li>
-                            <li>Randomized values will be different on each route start</li>
+                            <li data-i18n="ui_altitude_and_time_values_are_taken_from_the"></li>
+                            <li data-i18n="ui_if_any_values_are_put_in_the_overrides"></li>
+                            <li data-i18n="ui_randomized_values_will_be_different_on_each_route"></li>
                         </ul>
                     </div>
                 </details>
@@ -351,6 +349,7 @@
         </div>
     </div>
 
+    <script src="i18n.js"></script>
     <script src="panel.js"></script>
 </body>
 </html>

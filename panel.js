@@ -185,7 +185,7 @@ class LocationOverridePanel {
         // Add "Add preset" button
         const addButton = document.createElement('button');
         addButton.className = 'preset-btn add-preset';
-        addButton.textContent = '+ Add preset';
+        addButton.textContent = message('add_preset');
         addButton.addEventListener('click', () => {
             this.showPresetControls();
         });
@@ -213,7 +213,7 @@ class LocationOverridePanel {
         document.getElementById('altitudeAccuracy').value = preset.altitudeAccuracy || '';
 
         this.validateInputs();
-        this.showStatus(`Preset "${preset.name}" loaded`, 'info');
+        this.showStatus(message('preset_loaded', preset.name), 'info');
     }
 
     showPresetControls() {
@@ -240,23 +240,23 @@ class LocationOverridePanel {
     async saveCurrentAsPreset() {
         const presetName = document.getElementById('presetName').value.trim();
         if (!presetName) {
-            this.showStatus('Please enter a preset name', 'error');
+            this.showStatus(message('preset_name_required'), 'error');
             return;
         }
 
         // Validate preset name length and characters
         if (presetName.length > 30) {
-            this.showStatus('Preset name must be 30 characters or less', 'error');
+            this.showStatus(message('preset_name_too_long'), 'error');
             return;
         }
 
-        if (!/^[a-zA-Z0-9\s\-_]+$/.test(presetName)) {
-            this.showStatus('Preset name can only contain letters, numbers, spaces, hyphens, and underscores', 'error');
+        if (!/^[\p{L}\p{M}\p{N}\s_\-\u200C\u200D]+$/u.test(presetName)) {
+            this.showStatus(message('preset_name_invalid'), 'error');
             return;
         }
 
         if (!this.validateInputs()) {
-            this.showStatus('Please fix validation errors before saving preset', 'error');
+            this.showStatus(message('preset_validation_error'), 'error');
             return;
         }
 
@@ -278,14 +278,14 @@ class LocationOverridePanel {
             
             // Limit number of presets to prevent storage abuse
             if (presets.length >= 20) {
-                this.showStatus('Maximum of 20 presets allowed. Please delete some presets first.', 'error');
+                this.showStatus(message('preset_limit'), 'error');
                 return;
             }
             
             // Check for duplicate names
             const existingIndex = presets.findIndex(p => p.name === presetName);
             if (existingIndex !== -1) {
-                if (!confirm(`A preset named "${presetName}" already exists. Replace it?`)) {
+                if (!confirm(message('preset_replace_confirm', presetName))) {
                     return;
                 }
                 presets[existingIndex] = preset;
@@ -299,11 +299,11 @@ class LocationOverridePanel {
             this.hidePresetControls();
             
             this.displayPresets(presets);
-            this.showStatus(`Preset "${presetName}" saved successfully!`, 'success');
+            this.showStatus(message('preset_saved', presetName), 'success');
             
         } catch (error) {
             console.error('Failed to save preset:', error);
-            this.showStatus('Failed to save preset - storage may be full', 'error');
+            this.showStatus(message('preset_save_failed'), 'error');
         }
     }
 
@@ -315,29 +315,29 @@ class LocationOverridePanel {
             if (index >= 0 && index < presets.length) {
                 const presetName = presets[index].name;
                 
-                if (confirm(`Delete preset "${presetName}"?`)) {
+                if (confirm(message('preset_delete_confirm', presetName))) {
                     presets.splice(index, 1);
                     await chrome.storage.local.set({ userPresets: presets });
                     
                     this.displayPresets(presets);
-                    this.showStatus(`Preset "${presetName}" deleted`, 'info');
+                    this.showStatus(message('preset_deleted', presetName), 'info');
                 }
             }
         } catch (error) {
             console.error('Failed to delete preset:', error);
-            this.showStatus('Failed to delete preset', 'error');
+            this.showStatus(message('preset_delete_failed'), 'error');
         }
     }
 
     async clearAllPresets() {
-        if (confirm('Delete all saved presets? This cannot be undone.')) {
+        if (confirm(message('presets_clear_confirm'))) {
             try {
                 await chrome.storage.local.set({ userPresets: [] });
                 this.displayPresets([]);
-                this.showStatus('All presets cleared', 'info');
+                this.showStatus(message('presets_cleared'), 'info');
             } catch (error) {
                 console.error('Failed to clear presets:', error);
-                this.showStatus('Failed to clear presets', 'error');
+                this.showStatus(message('presets_clear_failed'), 'error');
             }
         }
     }
@@ -404,9 +404,9 @@ class LocationOverridePanel {
         this.updateCurrentLocation();
         
         if (enabled) {
-            this.showStatus('Location override enabled', 'info');
+            this.showStatus(message('override_enabled'), 'info');
         } else {
-            this.showStatus('Location override disabled', 'info');
+            this.showStatus(message('override_disabled'), 'info');
             if (!skipClear) {
                 this.clearOverride();
             }
@@ -426,31 +426,31 @@ class LocationOverridePanel {
         let errors = [];
 
         if (isNaN(lat) || lat < -90 || lat > 90) {
-            errors.push('Latitude must be between -90 and 90');
+            errors.push(message('latitude_invalid'));
             isValid = false;
         }
         if (isNaN(lng) || lng < -180 || lng > 180) {
-            errors.push('Longitude must be between -180 and 180');
+            errors.push(message('longitude_invalid'));
             isValid = false;
         }
         if (isNaN(acc) || acc < 1) {
-            errors.push('Accuracy must be at least 1 metre');
+            errors.push(message('accuracy_invalid'));
             isValid = false;
         }
         if (heading !== null && (isNaN(heading) || heading < 0 || heading > 360)) {
-            errors.push('Heading must be between 0 and 360 degrees, or not set');
+            errors.push(message('heading_invalid'));
             isValid = false;
         }
         if (speed !== null && (isNaN(speed) || speed < 0)) {
-            errors.push('Speed must be a non-negative number, or not set');
+            errors.push(message('speed_invalid'));
             isValid = false;
         }
         if (altitude !== null && (isNaN(altitude))) {
-            errors.push('Altitude must be a number, or not set');
+            errors.push(message('altitude_invalid'));
             isValid = false;
         }
         if (altitudeAccuracy !== null && (isNaN(altitudeAccuracy) || altitudeAccuracy < 0)) {
-            errors.push('Altitude Accuracy must be a non-negative number, or not set');
+            errors.push(message('altitude_accuracy_invalid'));
             isValid = false;
         }
 
@@ -471,7 +471,7 @@ class LocationOverridePanel {
 
         const enabled = document.getElementById('enableOverride').checked;
         if (!enabled) {
-            this.showStatus('Please enable location override first', 'error');
+            this.showStatus(message('override_enable_first'), 'error');
             return;
         }
 
@@ -496,11 +496,11 @@ class LocationOverridePanel {
                 data: settings
             });
 
-            this.showStatus('✅ Location override applied successfully!', 'success');
+            this.showStatus(message('override_applied'), 'success');
             this.updateCurrentLocation();
         } catch (error) {
             console.error('Failed to apply override:', error);
-            this.showStatus('❌ Failed to apply override. Try refreshing the page.', 'error');
+            this.showStatus(message('override_apply_failed'), 'error');
         }
     }
 
@@ -520,11 +520,11 @@ class LocationOverridePanel {
 
             document.getElementById('enableOverride').checked = false;
             this.toggleOverride(false, true); // Pass skipClear=true to prevent recursion
-            this.showStatus('🔄 Location override cleared', 'info');
+            this.showStatus(message('override_cleared'), 'info');
             this.updateCurrentLocation();
         } catch (error) {
             console.error('Failed to clear override:', error);
-            this.showStatus('❌ Failed to clear override', 'error');
+            this.showStatus(message('override_clear_failed'), 'error');
         }
     }
 
@@ -548,16 +548,21 @@ class LocationOverridePanel {
 
             // Create safe display text
             const overrideInfo = document.createElement('div');
-            overrideInfo.innerHTML = '<p><strong>Override Active:</strong></p>';
+            const headingElement = document.createElement('p');
+            const headingText = document.createElement('strong');
+            headingText.textContent = message('override_active');
+            headingElement.appendChild(headingText);
+            overrideInfo.appendChild(headingElement);
             
+            const unavailable = message('not_available');
             const details = [
-                `Latitude: ${lat.toFixed(6)}°`,
-                `Longitude: ${lng.toFixed(6)}°`,
-                `Accuracy: ${acc} metres`,
-                `Heading: ${heading !== null ? heading + '°' : 'N/A'}`,
-                `Speed: ${speed !== null ? speed + ' m/s' : 'N/A'}`,
-                `Altitude: ${altitude !== null ? altitude + ' m' : 'N/A'}`,
-                `Altitude Accuracy: ${altitudeAccuracy !== null ? altitudeAccuracy + ' m' : 'N/A'}`
+                message('detail_latitude', lat.toFixed(6)),
+                message('detail_longitude', lng.toFixed(6)),
+                message('detail_accuracy', String(acc)),
+                message('detail_heading', heading !== null ? message('value_degrees', String(heading)) : unavailable),
+                message('detail_speed', speed !== null ? message('value_speed', String(speed)) : unavailable),
+                message('detail_altitude', altitude !== null ? message('value_metres', String(altitude)) : unavailable),
+                message('detail_altitude_accuracy', altitudeAccuracy !== null ? message('value_metres', String(altitudeAccuracy)) : unavailable)
             ];
 
             details.forEach(detail => {
@@ -569,7 +574,9 @@ class LocationOverridePanel {
             currentLocationDiv.innerHTML = '';
             currentLocationDiv.appendChild(overrideInfo);
         } else {
-            currentLocationDiv.innerHTML = '<p>No override active</p>';
+            const paragraph = document.createElement('p');
+            paragraph.textContent = message('ui_no_override_active');
+            currentLocationDiv.replaceChildren(paragraph);
         }
     }
 
@@ -588,6 +595,8 @@ class LocationOverridePanel {
     }
 }
 
+class RouteFileError extends Error {}
+
 // Route Simulation Class
 class RouteSimulation {
     constructor(tabId) {
@@ -599,6 +608,8 @@ class RouteSimulation {
         this.intervalId = null;
         this.startTime = null;
         this.pausedTime = 0;
+        this.updateCurrentPointDisplay('-', '-', '-', '-', '-');
+        this.updateProgress(0);
         this.bindRouteEvents();
         this.loadRouteAdvancedOptionsState();
     }
@@ -698,15 +709,15 @@ class RouteSimulation {
         
         if (calculateMode) {
             headingInput.disabled = true;
-            headingInput.placeholder = 'Auto-calculated from route';
+            headingInput.placeholder = message('heading_auto_placeholder');
             if (headingLabel) {
-                headingLabel.textContent = 'Heading (auto-calculated):';
+                headingLabel.textContent = message('heading_auto_label');
             }
         } else {
             headingInput.disabled = false;
             headingInput.placeholder = '';
             if (headingLabel) {
-                headingLabel.textContent = 'Heading (degrees):';
+                headingLabel.textContent = message('ui_heading_degrees');
             }
         }
     }
@@ -888,7 +899,7 @@ class RouteSimulation {
         // Validate file size (max 5MB)
         const maxSize = 5 * 1024 * 1024; // 5MB
         if (file.size > maxSize) {
-            this.showRouteStatus('File is too large. Maximum size is 5MB.', 'error');
+            this.showRouteStatus(message('file_too_large'), 'error');
             return;
         }
 
@@ -896,7 +907,7 @@ class RouteSimulation {
         const extension = file.name.split('.').pop().toLowerCase();
         const allowedTypes = ['kml', 'geojson', 'json', 'gpx'];
         if (!allowedTypes.includes(extension)) {
-            this.showRouteStatus('Unsupported file format. Please use KML, GeoJSON, or GPX files.', 'error');
+            this.showRouteStatus(message('file_unsupported'), 'error');
             return;
         }
 
@@ -905,7 +916,7 @@ class RouteSimulation {
             
             // Validate file content is not empty
             if (!text.trim()) {
-                throw new Error('File appears to be empty');
+                throw new RouteFileError(message('file_empty'));
             }
             
             let routeData;
@@ -921,16 +932,16 @@ class RouteSimulation {
                     routeData = this.parseGPX(text);
                     break;
                 default:
-                    throw new Error('Unsupported file format');
+                    throw new RouteFileError(message('file_unsupported_short'));
             }
 
             if (!routeData || routeData.length === 0) {
-                throw new Error('No valid coordinates found in file');
+                throw new RouteFileError(message('file_no_coordinates'));
             }
 
             // Limit number of points to prevent performance issues
             if (routeData.length > 10000) {
-                this.showRouteStatus(`Route has ${routeData.length} points. Using first 10,000 points to maintain performance.`, 'info');
+                this.showRouteStatus(message('route_truncated', String(routeData.length)), 'info');
                 routeData = routeData.slice(0, 10000);
             }
 
@@ -939,7 +950,9 @@ class RouteSimulation {
 
         } catch (error) {
             console.error('File parsing error:', error);
-            this.showRouteStatus(`Error loading file: ${error.message}`, 'error');
+            this.showRouteStatus(error instanceof RouteFileError
+                ? message('file_load_error', error.message)
+                : message('file_load_unknown_error'), 'error');
             
             // Clear any previously loaded route data
             this.routeData = null;
@@ -1107,19 +1120,32 @@ class RouteSimulation {
     }
 
     async displayFileInfo(fileName, pointCount) {
-        document.getElementById('fileName').textContent = fileName;
-        document.getElementById('pointCount').textContent = pointCount;
+        this.setFileInfo('fileName', 'file_info_name', fileName);
+        this.setFileInfo('pointCount', 'file_info_points', String(pointCount));
         
         // Calculate estimated duration
         const defaultInterval = parseFloat(document.getElementById('defaultInterval').value);
         const estimatedDuration = Math.round(pointCount * defaultInterval);
-        document.getElementById('routeDuration').textContent = `~${estimatedDuration}s`;
+        this.setFileInfo('routeDuration', 'file_info_duration', message('route_duration', String(estimatedDuration)));
         
         document.getElementById('fileInfo').style.display = 'block';
         document.getElementById('routeSettings').style.display = 'block';
         
         // Immediately apply the first route point as override
         await this.applyInitialRouteOverride();
+    }
+
+    setFileInfo(id, key, value) {
+        const marker = '__LOCALIZED_VALUE__';
+        const parts = message(key, marker).split(marker);
+        if (parts.length !== 2) {
+            throw new Error(`Invalid localization value placeholder: ${key}`);
+        }
+        const before = document.createElement('strong');
+        const after = document.createElement('strong');
+        before.textContent = parts[0];
+        after.textContent = parts[1];
+        document.getElementById(id).replaceChildren(before, document.createTextNode(value), after);
     }
 
     async applyInitialRouteOverride() {
@@ -1153,22 +1179,22 @@ class RouteSimulation {
             // Show progress section but don't enable buttons yet
             document.getElementById('routeProgress').style.display = 'block';
             
-            this.showRouteStatus('✅ Route loaded! Location set to starting point. You can now start watching position.', 'success');
+            this.showRouteStatus(message('route_loaded'), 'success');
             
         } catch (error) {
             console.error('Failed to apply initial route override:', error);
-            this.showRouteStatus('Route loaded but could not apply override. Try refreshing the page.', 'error');
+            this.showRouteStatus(message('route_initial_failed'), 'error');
         }
     }
 
     async startRoute() {
         if (!this.routeData || this.routeData.length === 0) {
-            this.showRouteStatus('Please upload a route file first', 'error');
+            this.showRouteStatus(message('route_upload_first'), 'error');
             return;
         }
 
         if (this.isPlaying && !this.isPaused) {
-            this.showRouteStatus('Route is already playing', 'info');
+            this.showRouteStatus(message('route_already_playing'), 'info');
             return;
         }
 
@@ -1189,7 +1215,7 @@ class RouteSimulation {
         document.getElementById('pauseRouteBtn').disabled = false;
         document.getElementById('stopRouteBtn').disabled = false;
 
-        this.showRouteStatus('🎬 Route simulation started', 'success');
+        this.showRouteStatus(message('route_started'), 'success');
         
         // Start simulation immediately
         this.simulateRoute();
@@ -1209,7 +1235,7 @@ class RouteSimulation {
         document.getElementById('startRouteBtn').disabled = false;
         document.getElementById('pauseRouteBtn').disabled = true;
         
-        this.showRouteStatus('Route simulation paused', 'info');
+        this.showRouteStatus(message('route_paused'), 'info');
     }
 
     stopRoute() {
@@ -1230,13 +1256,13 @@ class RouteSimulation {
         if (this.routeData && this.routeData.length > 0) {
             this.updateCurrentPoint(this.routeData[0], 0);
             this.updateProgress(0);
-            this.showRouteStatus('🔄 Route stopped. Position reset to start.', 'info');
+            this.showRouteStatus(message('route_reset'), 'info');
             
             // Reapply the initial override to return to starting position
             this.applyInitialRouteOverride();
         } else {
             this.updateProgress(0);
-            this.showRouteStatus('Route simulation stopped', 'info');
+            this.showRouteStatus(message('route_stopped'), 'info');
             
             // Clear any active override if no route data
             try {
@@ -1265,7 +1291,7 @@ class RouteSimulation {
         document.getElementById('stopRouteBtn').disabled = true;
         
         // Stay at final position (don't reset progress or location)
-        this.showRouteStatus('🏁 Route completed! Staying at final destination.', 'success');
+        this.showRouteStatus(message('route_completed'), 'success');
         
         // Note: We intentionally don't reset to starting position or clear override
         // The user stays at the final destination point
@@ -1274,7 +1300,7 @@ class RouteSimulation {
     async simulateRoute() {
         if (!this.isPlaying || this.isPaused || this.currentIndex >= this.routeData.length) {
             if (this.currentIndex >= this.routeData.length) {
-                this.showRouteStatus('🏁 Route simulation completed!', 'success');
+                this.showRouteStatus(message('route_simulation_completed'), 'success');
                 this.completeRoute();
             }
             return;
@@ -1335,21 +1361,30 @@ class RouteSimulation {
 
         } catch (error) {
             console.error('Failed to apply location override:', error);
-            this.showRouteStatus('Error applying location override', 'error');
+            this.showRouteStatus(message('route_override_error'), 'error');
         }
     }
 
     updateCurrentPoint(point, index) {
-        document.getElementById('currentLat').textContent = point.lat.toFixed(6);
-        document.getElementById('currentLng').textContent = point.lng.toFixed(6);
-        document.getElementById('currentStep').textContent = index + 1;
-        document.getElementById('totalSteps').textContent = this.routeData.length;
-        document.getElementById('currentTime').textContent = point.timestamp || 'N/A';
+        this.updateCurrentPointDisplay(
+            point.lat.toFixed(6),
+            point.lng.toFixed(6),
+            String(index + 1),
+            String(this.routeData.length),
+            point.timestamp || message('not_available')
+        );
+    }
+
+    updateCurrentPointDisplay(lat, lng, step, total, time) {
+        document.getElementById('currentLatLine').textContent = message('progress_latitude', lat);
+        document.getElementById('currentLngLine').textContent = message('progress_longitude', lng);
+        document.getElementById('currentStepLine').textContent = message('progress_step', [step, total]);
+        document.getElementById('currentTimeLine').textContent = message('progress_time', time);
     }
 
     updateProgress(percentage) {
         document.getElementById('progressFill').style.width = `${percentage}%`;
-        document.getElementById('progressText').textContent = `${Math.round(percentage)}%`;
+        document.getElementById('progressText').textContent = message('progress_percent', String(Math.round(percentage)));
     }
 
     showRouteStatus(message, type = 'info') {
@@ -1369,5 +1404,6 @@ class RouteSimulation {
 
 // Initialize when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
+    localizeDocument();
     new LocationOverridePanel();
 });

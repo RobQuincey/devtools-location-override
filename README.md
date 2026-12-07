@@ -10,6 +10,8 @@ A modern Chrome/Edge DevTools extension that allows developers to override all `
 - **Time-based Playback**: Real-time or custom-speed route simulation with timestamp support
 - **Persistent Settings**: Settings persist across page reloads and browser sessions
 
+The interface is available in English and German and follows the browser's language.
+
 ## Installation
 
 ### Install from Chrome or Edge Extensions stores

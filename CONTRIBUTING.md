@@ -6,6 +6,34 @@ Please use the [GitHub issue tracker](https://github.com/RobQuincey/devtools-loc
 
 See the developing section in the [`README`](README.md) to learn how to get started developing.
 
+### Translations
+
+The extension uses Chromium's built-in localization. English is the default in
+[`_locales/en/messages.json`](_locales/en/messages.json); the German catalog
+[`_locales/de/messages.json`](_locales/de/messages.json) is a complete example.
+To add a language:
+
+1. Copy that file to `_locales/<locale>/messages.json`, using a
+   [supported Chromium locale code](https://developer.chrome.com/docs/extensions/reference/api/i18n#locales)
+   such as `fr` or `pt_BR`.
+2. Translate the `message` values, keeping message keys, named placeholders
+   and their `content` values intact. Placeholders can be reordered; keep the
+   `$LINK$` placeholder in `your_presets` and the `$VALUE$` placeholders in
+   `file_info_name`, `file_info_points`, and `file_info_duration` exactly once.
+   Set `locale_language` to the catalog's BCP 47 language tag (for example,
+   `pt-BR` for `pt_BR`) so assistive technology can identify the language.
+   Descriptions and examples provide context and do not appear in the interface.
+3. Run `npm test` and `npm run lint`, reload the unpacked extension, and reopen
+   DevTools with the browser UI language set to the target locale. Check the
+   extension name, panel, route and preset workflows, and fallback to English
+   for missing messages. For packaging, run `npm run pack-chrome`.
+
+The browser chooses the locale automatically, falling back from regional to
+language catalogs and then English. There is no language selector or remote
+translation service. Numeric input and display retain their existing formats;
+right-to-left layout support is not yet implemented. The standalone test page
+and diagnostic console messages are not localized.
+
 Our preferred means of receiving contributions is through [pull requests](https://help.github.com/articles/using-pull-requests). Make sure
 that your pull request follows our pull request guidelines below before submitting it.
 
